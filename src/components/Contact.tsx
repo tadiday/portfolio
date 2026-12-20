@@ -213,7 +213,7 @@ function ContactForm() {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex min-w-[175px] items-center justify-between gap-6 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 font-mono text-[11px] font-black uppercase text-[var(--on-accent)] transition-colors hover:border-[var(--home-accent)] hover:bg-[var(--home-accent)] disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-w-[175px] items-center justify-between gap-6 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 font-mono text-[11px] font-black uppercase text-[var(--on-accent)] transition-colors hover:border-[var(--home-accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-wait disabled:opacity-60"
           >
             {sending ? "Transmitting..." : "Send message"}
             <ArrowRight className="h-4 w-4" />

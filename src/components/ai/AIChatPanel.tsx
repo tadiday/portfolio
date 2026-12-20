@@ -187,7 +187,7 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--on-accent)] disabled:cursor-not-allowed disabled:opacity-40 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
+                className="relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-not-allowed disabled:opacity-40 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
               >
                 <ArrowRight size={21} strokeWidth={1.6} />
               </button>

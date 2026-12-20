@@ -73,7 +73,7 @@ export default function ContributionActivity() {
   const tabClass = (isActive: boolean) =>
     `inline-flex w-[108px] items-center justify-center gap-2 px-3 py-2 text-[10px] font-semibold tracking-[0.07em] ${
       isActive
-        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--background)] hover:text-[var(--background)]"
+        ? "border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--on-accent-fill)] hover:text-[var(--on-accent-fill)]"
         : "text-[var(--text-secondary)]"
     }`;
 

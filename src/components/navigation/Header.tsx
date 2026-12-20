@@ -64,7 +64,7 @@ function PrimaryNavigation({
                 aria-current={isActive ? "page" : undefined}
                 className={`group relative flex h-full flex-col justify-center border-l border-[var(--border-strong)] px-2 font-mono uppercase transition-colors duration-150 min-[1100px]:px-4 ${
                   isActive
-                    ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                    ? "bg-[var(--accent-fill)] text-[var(--on-accent-fill)]"
                     : "bg-[var(--header-bg)] text-[var(--header-text)] hover:z-10 hover:bg-[var(--surface-raised)] hover:text-[var(--accent)] hover:shadow-[inset_0_0_0_1px_var(--accent)]"
                 }`}
               >
@@ -76,8 +76,8 @@ function PrimaryNavigation({
                 </span>
                 {isActive && (
                   <>
-                    <span className="absolute left-1.5 top-1.5 h-1.5 w-1.5 border-l-2 border-t-2 border-[var(--on-accent)]" />
-                    <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 border-r-2 border-t-2 border-[var(--on-accent)]" />
+                    <span className="absolute left-1.5 top-1.5 h-1.5 w-1.5 border-l-2 border-t-2 border-[var(--on-accent-fill)]" />
+                    <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 border-r-2 border-t-2 border-[var(--on-accent-fill)]" />
                   </>
                 )}
               </Link>

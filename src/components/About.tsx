@@ -147,7 +147,7 @@ function TabButton({
       aria-pressed={active}
       className={`inline-flex items-center px-3 py-2 text-[10px] font-semibold tracking-[0.07em] ${
         active
-          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--background)] hover:text-[var(--background)]"
+          ? "border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--on-accent-fill)] hover:text-[var(--on-accent-fill)]"
           : "text-[var(--text-secondary)]"
       } ${className}`}
       onClick={onClick}
