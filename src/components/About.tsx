@@ -452,7 +452,7 @@ function Hobbies() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="hobby-dialog-title"
-            className="relative w-full max-w-lg border border-[var(--border-strong)] bg-[var(--surface)] p-6 shadow-[var(--panel-shadow)]"
+            className="relative w-full max-w-lg border border-[var(--border-strong)] bg-[var(--surface-elevated,var(--surface))] p-6 shadow-[var(--panel-shadow)]"
           >
             <CornerMarks />
             <button

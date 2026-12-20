@@ -119,7 +119,7 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Peter's AI assistant"
-      className="relative flex h-[min(720px,calc(100svh-2rem))] w-[min(1000px,calc(100vw-1.5rem))] flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--panel-shadow)]"
+      className="relative flex h-[min(720px,calc(100svh-2rem))] w-[min(1000px,calc(100vw-1.5rem))] flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-elevated,var(--surface))] text-[var(--text)] shadow-[var(--panel-shadow)]"
     >
       <CornerMarks />
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-8">
