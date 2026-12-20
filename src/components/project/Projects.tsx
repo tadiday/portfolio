@@ -213,7 +213,7 @@ function ProjectModal({
                     href={project.website}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-9 items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-3 text-[9px] font-bold text-[var(--on-accent)] transition-opacity hover:opacity-85"
+                    className="inline-flex h-9 items-center gap-2 border border-[var(--accent)] bg-[var(--accent-fill)] px-3 text-[9px] font-bold text-[var(--on-accent-fill)] transition-opacity hover:opacity-85"
                   >
                     View live <ArrowRight className="h-3 w-3" />
                   </a>

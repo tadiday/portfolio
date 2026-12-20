@@ -100,7 +100,7 @@ function HeroActions() {
 
   return (
     <motion.div className="mt-[clamp(22px,3.4vh,38px)] flex w-[min(280px,90vw)] flex-col gap-3 sm:w-auto sm:flex-row sm:gap-7" {...reveal} transition={{ delay: 0.8, duration: 0.5 }}>
-      <a className={`${buttonBase} bg-[var(--home-text)] text-[var(--home-bg)] hover:bg-[var(--home-accent)] hover:text-[var(--home-text)]`} href="#projects">
+      <a className={`${buttonBase} bg-[var(--home-text)] text-[var(--home-bg)] hover:bg-[var(--accent-fill)] hover:text-[var(--home-text)]`} href="#projects">
         <ButtonCornerMarks />View my work <ArrowRight className="w-[17px]" aria-hidden="true" />
       </a>
       <a className={`${buttonBase} bg-[var(--surface)] text-[var(--home-text)] hover:bg-[var(--home-text)] hover:text-[var(--home-bg)]`} href="/assets/documents/resume.pdf" download>

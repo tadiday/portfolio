@@ -119,7 +119,7 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Peter's AI assistant"
-      className="relative flex h-[min(720px,calc(100svh-2rem))] w-[min(1000px,calc(100vw-1.5rem))] flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--panel-shadow)]"
+      className="relative flex h-[min(720px,calc(100svh-2rem))] w-[min(1000px,calc(100vw-1.5rem))] flex-col overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-elevated,var(--surface))] text-[var(--text)] shadow-[var(--panel-shadow)]"
     >
       <CornerMarks />
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-8">
@@ -187,7 +187,7 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--on-accent)] disabled:cursor-not-allowed disabled:opacity-40 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
+                className="relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-not-allowed disabled:opacity-40 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
               >
                 <ArrowRight size={21} strokeWidth={1.6} />
               </button>

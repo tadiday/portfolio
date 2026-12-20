@@ -15,6 +15,8 @@
   --text-soft: #d0d3d6;
   --text-muted: #92979f;
   --accent: #5da7ff;
+  --accent-fill: var(--accent);
+  --on-accent-fill: var(--on-accent);
   --success: #35d07f;
   --header-bg: #070809;
   --header-text: #d8d9da;
@@ -217,31 +219,34 @@ html.lenis body {
 }
 
 :root[data-theme="light"] {
-  --background: #e8e2d2;
-  --foreground: #171714;
-  --surface: #f1ecdf;
-  --surface-raised: #ddd6c5;
-  --border: #8b877c;
-  --border-strong: #68645b;
-  --border-muted: #b8b1a2;
-  --text: #171714;
-  --text-primary: #171714;
-  --text-secondary: #555249;
-  --text-soft: #47443d;
-  --text-muted: #666157;
-  --accent: #e4572e;
-  --success: #247a4b;
-  --header-bg: #ddd6c5;
-  --header-text: #36342f;
-  --on-accent: #f7f2e7;
-  --overlay: rgba(23, 23, 20, 0.56);
-  --hover-surface: rgba(228, 87, 46, 0.09);
-  --hover-surface-subtle: rgba(23, 23, 20, 0.035);
-  --input-placeholder: #706b61;
-  --accent-glow: rgba(228, 87, 46, 0.2);
-  --success-glow: rgba(36, 122, 75, 0.25);
-  --panel-shadow: 8px 8px 0 rgba(104, 100, 91, 0.28);
-  --button-shadow: 3px 3px 0 rgba(104, 100, 91, 0.35);
+  --background: #f5efe6;
+  --foreground: #351c15;
+  --surface: #fffbf5;
+  --surface-raised: #f2e6d8;
+  --surface-elevated: #fffdf9;
+  --border: #c59b7b;
+  --border-strong: #ab7856;
+  --border-muted: #e2c5ab;
+  --text: #351c15;
+  --text-primary: #351c15;
+  --text-secondary: #604338;
+  --text-soft: #4e3026;
+  --text-muted: #705043;
+  --accent: #8c4c1d;
+  --accent-fill: #e5b586;
+  --on-accent-fill: #351c15;
+  --success: #206c42;
+  --header-bg: #f2e6d8;
+  --header-text: #351c15;
+  --on-accent: #fffdf9;
+  --overlay: rgba(53, 28, 21, 0.56);
+  --hover-surface: #efe0cf;
+  --hover-surface-subtle: #efe0cf;
+  --input-placeholder: #705043;
+  --accent-glow: rgba(140, 76, 29, 0.2);
+  --success-glow: rgba(32, 108, 66, 0.25);
+  --panel-shadow: 8px 8px 0 rgba(140, 76, 29, 0.2);
+  --button-shadow: 3px 3px 0 rgba(140, 76, 29, 0.25);
 }
 
 /* Preserve the light palette for the few intentional dark-theme utility colors. */
@@ -271,8 +276,8 @@ html.lenis body {
 
 :root[data-theme="light"] .hero-name {
   text-shadow:
-    2px 2px 0 rgba(104, 100, 91, 0.18),
-    0 0 18px rgba(228, 87, 46, 0.08);
+    2px 2px 0 rgba(140, 76, 29, 0.12),
+    0 0 18px rgba(140, 76, 29, 0.08);
 }
 
 :root[data-theme="light"] .hero-grid {
@@ -282,14 +287,14 @@ html.lenis body {
     linear-gradient(
       90deg,
       transparent calc(50% - 0.5px),
-      rgba(104, 100, 91, 0.22) calc(50% - 0.5px),
-      rgba(104, 100, 91, 0.22) calc(50% + 0.5px),
+      rgba(140, 76, 29, 0.16) calc(50% - 0.5px),
+      rgba(140, 76, 29, 0.16) calc(50% + 0.5px),
       transparent calc(50% + 0.5px)
     ),
     linear-gradient(
       90deg,
-      rgba(247, 242, 231, 0.2) 0 50%,
-      rgba(104, 100, 91, 0.045) 50% 100%
+      rgba(255, 251, 245, 0.2) 0 50%,
+      rgba(140, 76, 29, 0.035) 50% 100%
     );
 }
 
@@ -298,14 +303,14 @@ html.lenis body {
 }
 
 :root[data-theme="light"] .hero-crosshair {
-  color: rgba(23, 23, 20, 0.5);
+  color: rgba(53, 28, 21, 0.5);
 }
 
 :root[data-theme="light"] .hero-ticks {
   opacity: 0.7;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(85, 82, 73, 0.72) 0 1px,
+    rgba(112, 80, 67, 0.72) 0 1px,
     transparent 1px 10px
   );
 }
@@ -314,18 +319,18 @@ html.lenis body {
   background:
     radial-gradient(
       ellipse 43% 40% at 50% 48%,
-      rgba(247, 242, 231, 0.7),
+      rgba(255, 251, 245, 0.7),
       transparent 72%
     ),
     radial-gradient(
       ellipse at center,
       transparent 45%,
-      rgba(85, 82, 73, 0.1) 100%
+      rgba(112, 80, 67, 0.1) 100%
     ),
     linear-gradient(
       to bottom,
-      rgba(247, 242, 231, 0.1),
-      rgba(201, 60, 32, 0.025)
+      rgba(255, 251, 245, 0.1),
+      rgba(140, 76, 29, 0.025)
     );
 }
 

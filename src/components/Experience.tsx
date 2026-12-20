@@ -301,7 +301,7 @@ export default function Experience() {
                   />
                   <h3
                     id={`experience-year-${group.year}`}
-                    className="border border-[var(--home-accent)] bg-[var(--home-accent)] px-4 py-1.5 font-mono text-sm font-black leading-6 tracking-[0.12em] text-[var(--on-accent)]"
+                    className="border border-[var(--home-accent)] bg-[var(--accent-fill)] px-4 py-1.5 font-mono text-sm font-black leading-6 tracking-[0.12em] text-[var(--on-accent-fill)]"
                   >
                     {group.year}
                   </h3>
