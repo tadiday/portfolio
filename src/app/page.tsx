@@ -140,7 +140,7 @@ export default function Main() {
         <TransitionSection number="04" label="Experience" className="mt-[30vh]">
           <Experience />
         </TransitionSection>
-        <TransitionSection number="05" label="Contact" className="mt-[30vh]">
+        <TransitionSection number="05" label="Contact">
           <Contact />
         </TransitionSection>
       </div>
