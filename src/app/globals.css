@@ -175,6 +175,33 @@ html.lenis body {
   font-size: clamp(3rem, 6vw, 6rem);
 }
 
+.travel-art {
+  background-color: #533727;
+  background-position: center;
+  background-size: cover;
+}
+
+.game-art {
+  background:
+    linear-gradient(to top, rgba(18, 12, 8, 0.92), rgba(18, 12, 8, 0.3)),
+    #533727 url('/assets/about/games-illustration.webp') center / cover;
+}
+
+.book-cover-cream {
+  background: #f7ecdc;
+  color: #351c15;
+}
+
+.book-cover-brown {
+  background: #573323;
+  color: #fff8ed;
+}
+
+.book-cover-tan {
+  background: #ddb58f;
+  color: #351c15;
+}
+
 .hero-bracket {
   position: absolute;
   width: 26px;
