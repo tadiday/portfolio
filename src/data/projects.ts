@@ -19,6 +19,7 @@ export type ProjectItem = {
   github: string;
   website: string;
   preview: string;
+  poster: string;
   icon: ProjectIcon;
 };
 
@@ -43,6 +44,7 @@ export const projects: readonly ProjectItem[] = [
     github: "",
     website: "",
     preview: "",
+    poster: "",
     icon: "folder",
   },
   {
@@ -66,6 +68,7 @@ export const projects: readonly ProjectItem[] = [
     github: "https://github.com/tadiday/Website-Portfolio",
     website: "https://peter-cao.com",
     preview: "/assets/gif/webport.mp4",
+    poster: "/assets/projects/webport.webp",
     icon: "globe",
   },
   {
@@ -89,6 +92,7 @@ export const projects: readonly ProjectItem[] = [
     github: "https://github.com/tadiday/Traffic_Dashboard",
     website: "",
     preview: "/assets/gif/traffic.mp4",
+    poster: "/assets/projects/traffic.webp",
     icon: "gauge",
   },
   {
@@ -111,6 +115,7 @@ export const projects: readonly ProjectItem[] = [
     github: "",
     website: "",
     preview: "/assets/gif/simplisplit.mp4",
+    poster: "/assets/projects/simplisplit.webp",
     icon: "receipt",
   },
 ];

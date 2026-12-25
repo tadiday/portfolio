@@ -11,6 +11,7 @@ import Home from "@/components/Home";
 import About from "@/components/About";
 import Project from "@/components/project/Projects";
 import Experience from "@/components/Experience";
+import PersonalInterests from "@/components/about/PersonalInterests";
 import Contact from "@/components/Contact";
 import AIChat from "@/components/ai/AIChat";
 
@@ -140,7 +141,14 @@ export default function Main() {
         <TransitionSection number="04" label="Experience" className="mt-[30vh]">
           <Experience />
         </TransitionSection>
-        <TransitionSection number="05" label="Contact">
+        <TransitionSection id="life" number="05" label="Life" className="espresso-section">
+          <div className="relative z-30 bg-[var(--section-bg)] px-4 pb-8 pt-6 text-[var(--text-primary)] sm:px-6 lg:px-8">
+            <div className="mx-auto w-full max-w-[1440px]">
+              <PersonalInterests />
+            </div>
+          </div>
+        </TransitionSection>
+        <TransitionSection number="06" label="Contact" className="espresso-section">
           <Contact />
         </TransitionSection>
       </div>

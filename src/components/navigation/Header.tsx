@@ -15,6 +15,7 @@ const navigationLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Life", href: "#life" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -51,7 +52,7 @@ function PrimaryNavigation({
 }) {
   return (
     <nav className="h-full" aria-label="Primary navigation">
-      <ul className="grid h-full grid-cols-5 border-y border-r border-[var(--border-strong)]">
+      <ul className="grid h-full grid-cols-6 border-y border-r border-[var(--border-strong)]">
         {navigationLinks.map(({ label, href }, index) => {
           const sectionId = href.slice(1);
           const isActive = activeSection === sectionId;
@@ -60,9 +61,10 @@ function PrimaryNavigation({
             <li className="relative min-w-0" key={label}>
               <Link
                 href={href}
+                aria-label={label}
                 onClick={() => onNavigate(sectionId)}
                 aria-current={isActive ? "page" : undefined}
-                className={`group relative flex h-full flex-col justify-center border-l border-[var(--border-strong)] px-2 font-mono uppercase transition-colors duration-150 min-[1100px]:px-4 ${
+                className={`group relative flex h-full flex-col justify-center border-l border-[var(--border-strong)] px-1 font-mono uppercase transition-colors duration-150 min-[420px]:px-2 min-[1100px]:px-4 ${
                   isActive
                     ? "bg-[var(--accent-fill)] text-[var(--on-accent-fill)]"
                     : "bg-[var(--header-bg)] text-[var(--header-text)] hover:z-10 hover:bg-[var(--surface-raised)] hover:text-[var(--accent)] hover:shadow-[inset_0_0_0_1px_var(--accent)]"
@@ -72,7 +74,9 @@ function PrimaryNavigation({
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="truncate text-[8px] font-medium leading-none min-[420px]:text-[9px] sm:text-xs min-[1100px]:text-sm">
-                  {label}
+                  {label === "Experience" ? (
+                    <><span className="sm:hidden">Exp.</span><span className="hidden sm:inline">Experience</span></>
+                  ) : label}
                 </span>
                 {isActive && (
                   <>
@@ -149,6 +153,15 @@ export default function Header({ aiOpen, onAIToggle }: HeaderProps) {
         if (section && section.getBoundingClientRect().top <= activationLine) {
           currentSection = sectionId;
         }
+      }
+
+      const contact = document.getElementById("contact");
+      if (
+        contact &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 &&
+        contact.getBoundingClientRect().top < window.innerHeight
+      ) {
+        currentSection = "contact";
       }
 
       setActiveSection(currentSection);

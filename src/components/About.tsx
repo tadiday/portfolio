@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import {
+  ArrowRight,
   Globe2,
   MapPin,
   RadioTower,
@@ -31,7 +32,6 @@ import {
 import ContributionActivity from "@/components/activity/ContributionActivity";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
-import PersonalInterests from "@/components/about/PersonalInterests";
 
 const skills = [
   ["React.js", SiReact],
@@ -205,8 +205,8 @@ function LatestNews() {
       </div>
       {isProject && (
         <div className="mt-3 border-t border-[var(--border-muted)] pt-3">
-          <p className="font-mono text-xs text-[var(--text-secondary)]">{latestProject.tech.slice(0, 3).join(" ? ")}</p>
-          <a href="#projects" className="mt-3 inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--accent)] underline-offset-4 hover:underline">View projects <span aria-hidden="true">?</span></a>
+          <p className="font-mono text-xs text-[var(--text-secondary)]">{latestProject.tech.slice(0, 3).join(" / ")}</p>
+          <a href="#projects" className="mt-3 inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--accent)] underline-offset-4 hover:underline">View projects <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
         </div>
       )}
     </Panel>
@@ -295,7 +295,6 @@ export default function About() {
           <LatestNews />
         </section>
         <ContributionActivity />
-        <PersonalInterests />
       </motion.div>
     </section>
   );

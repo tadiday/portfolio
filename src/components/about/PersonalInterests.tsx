@@ -54,7 +54,7 @@ function TravelGallery() {
           <h4 className="mt-2 font-serif text-3xl font-bold sm:text-4xl">{active.name}</h4>
           <p className="mt-2 font-mono text-[10px] text-white/80">Travel illustration</p>
         </div>
-        <div className="relative mt-5 flex items-center justify-between gap-3">
+        <div className="relative mt-5 flex flex-row-reverse items-center justify-between gap-3 min-[1100px]:flex-row">
           <span className="font-mono text-xs text-white/90">{String(index + 1).padStart(2, "0")} / {String(destinations.length).padStart(2, "0")}</span>
           <div className="flex gap-2">
             <button type="button" onClick={() => move(-1)} aria-label="Previous destination" className="grid h-10 w-10 place-items-center border border-white/70 text-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ArrowLeft className="h-4 w-4" /></button>
@@ -117,7 +117,7 @@ function Bookshelf() {
 export default function PersonalInterests() {
   return (
     <section aria-labelledby="beyond-code-title" className="space-y-5 pt-4">
-      <div className="flex items-center gap-5"><h3 id="beyond-code-title" className="shrink-0 font-mono text-sm font-bold uppercase tracking-[0.12em] text-[var(--accent)]">{"// Beyond the code"}</h3><div className="h-px flex-1 bg-[var(--border-strong)]" /></div>
+      <div className="flex items-center gap-5"><h2 id="beyond-code-title" className="shrink-0 font-mono text-sm font-bold uppercase tracking-[0.12em] text-[var(--accent)]">{"// Beyond the code"}</h2><div className="h-px flex-1 bg-[var(--border-strong)]" /></div>
       <TravelGallery />
       <div className="grid items-stretch gap-5 lg:grid-cols-2"><GamesCarousel /><Bookshelf /></div>
       <p className="flex flex-wrap items-center gap-2 font-mono text-xs leading-5 text-[var(--text-secondary)]"><Music2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /> Recent concerts: Pitbull · Bruno Mars · Don Toliver · Charlie Puth</p>

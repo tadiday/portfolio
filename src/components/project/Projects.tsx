@@ -1,31 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
+import Image from "next/image";
 import {
   Archive,
-  ArrowLeft,
+  ChevronDown,
   ArrowRight,
   ExternalLink,
   FileText,
   FolderGit2,
   Gauge,
-  GitBranch,
   Github,
   Globe2,
-  Mail,
+  Play,
   ReceiptText,
   X,
 } from "lucide-react";
 import {
   CornerMarks,
-  DashboardButton,
-  DashboardFilterButton,
   DashboardLabel,
   DashboardPanel,
   DashboardTag,
-  PopupTriggerCorners,
-  popupTriggerClassName,
 } from "@/components/ui/DashboardPrimitives";
 import {
   archivedProjects,
@@ -46,13 +42,6 @@ const projects = projectData.map((project) => ({
   Icon: projectIcons[project.icon],
 }));
 
-const filters = [
-  "All projects",
-  "Web application",
-  "Mobile application",
-] as const;
-type Filter = (typeof filters)[number];
-
 function Label({ children }: React.ComponentProps<typeof DashboardLabel>) {
   return (
     <DashboardLabel className="text-xs font-bold">{children}</DashboardLabel>
@@ -69,6 +58,15 @@ function ProjectModal({
   onClose: () => void;
 }) {
   const projectNumber = projects.findIndex((item) => item.title === project.title) + 1;
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement;
+    closeButtonRef.current?.focus();
+    return () => {
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
+  }, []);
 
   return (
     <div
@@ -88,6 +86,7 @@ function ProjectModal({
       >
         <CornerMarks />
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Close project details"
@@ -162,7 +161,7 @@ function ProjectModal({
           </div>
           <div className="min-w-0 self-start bg-[var(--surface)] p-3 sm:p-4">
             <div className="mb-3 flex items-center justify-between font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              <span>{project.preview ? "Live preview / MP4" : "Project preview"}</span>
+              <span>{project.preview ? "Recorded preview / MP4" : "Project preview"}</span>
               <span className="flex items-center gap-2">
                 <span
                   className={`h-1.5 w-1.5 ${
@@ -171,16 +170,18 @@ function ProjectModal({
                       : "bg-[var(--text-muted)]"
                   }`}
                 />
-                {project.preview ? "Online" : "Pending"}
+                {project.preview ? "Available" : "Pending"}
               </span>
             </div>
             <div className="relative grid aspect-video w-full place-items-center overflow-hidden border border-[var(--border-strong)] bg-[#0b0d0f]">
               {project.preview ? (
                 <video
-                  autoPlay
                   muted
-                  loop
+                  controls
                   playsInline
+                  preload="none"
+                  poster={project.poster || undefined}
+                  aria-label={`${project.title} video preview`}
                   className="absolute inset-0 h-full w-full object-contain"
                 >
                   <source src={project.preview} type="video/mp4" />
@@ -240,269 +241,117 @@ function ProjectModal({
 function ProjectArchive() {
   return (
     <DashboardPanel className="mt-8 p-5 sm:p-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-muted)] pb-5 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3">
-          <Archive
-            className="h-4 w-4 text-[var(--home-accent)]"
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
-          <Label>Project archive</Label>
-          <span className="font-mono text-[10px] font-bold text-[var(--text-muted)]">
-            ({String(archivedProjects.length).padStart(2, "0")})
+      <details className="group/archive">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 font-mono focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)] [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-3">
+            <Archive className="h-4 w-4 text-[var(--home-accent)]" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--home-accent)]">{"// Project archive"}</span>
+            <span className="text-xs font-bold text-[var(--text-muted)]">({String(archivedProjects.length).padStart(2, "0")})</span>
           </span>
+          <span className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+            Earlier work <ChevronDown className="h-4 w-4 transition-transform group-open/archive:rotate-180" aria-hidden="true" />
+          </span>
+        </summary>
+        <div className="mt-5 divide-y divide-[var(--border-muted)] border-t border-[var(--border-muted)]">
+          {archivedProjects.map((project, index) => (
+            <a key={project.title} href={project.href} target="_blank" rel="noreferrer" className="group grid gap-3 py-5 transition-colors hover:bg-[var(--hover-surface-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] sm:grid-cols-[50px_minmax(0,1fr)_150px_65px] sm:items-center sm:px-2">
+              <span className="font-mono text-xs font-bold text-[var(--text-muted)]">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="min-w-0 text-lg font-bold text-[var(--text-primary)]">{project.title}</h3>
+              <span className="font-mono text-xs font-bold uppercase text-[var(--text-muted)]">{project.category}</span>
+              <span className="flex items-center justify-between gap-3 font-mono text-xs font-bold text-[var(--text-muted)] sm:justify-end">{project.year}<ExternalLink className="h-3.5 w-3.5 text-[var(--home-accent)]" aria-hidden="true" /></span>
+            </a>
+          ))}
         </div>
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-          Earlier work / kept for the record
-        </p>
-      </div>
+      </details>
+    </DashboardPanel>
+  );
+}
 
-      <div className="divide-y divide-[var(--border-muted)]">
-        {archivedProjects.map((project, index) => (
-          <a
-            key={project.title}
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            className="group grid gap-3 py-5 transition-colors hover:bg-[var(--hover-surface-subtle)] sm:grid-cols-[50px_minmax(0,1fr)_150px_65px] sm:items-center sm:px-2"
-          >
-            <span className="font-mono text-[11px] font-bold text-[var(--text-muted)]">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[var(--text-primary)]">
-                {project.title}
-              </h3>
+function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: number; onOpen: () => void }) {
+  const [showVideo, setShowVideo] = useState(false);
+
+  return (
+    <DashboardPanel className="flex h-full flex-col p-4 sm:p-5">
+      <div className="border border-[var(--border-muted)] bg-[var(--surface-raised)] p-2 sm:p-3">
+        <div className="relative grid aspect-video w-full place-items-center overflow-hidden border border-[var(--border-strong)] bg-[var(--background)]">
+          {showVideo && project.preview ? (
+            <video autoPlay muted controls playsInline preload="metadata" poster={project.poster} aria-label={`${project.title} video preview`} className="absolute inset-0 h-full w-full object-contain">
+              <source src={project.preview} type="video/mp4" />
+            </video>
+          ) : project.poster ? (
+            <Image src={project.poster} alt={`${project.title} project preview`} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-contain" />
+          ) : (
+            <div className="grid justify-items-center gap-3 px-6 text-center text-[var(--text-secondary)]">
+              <project.Icon className="h-12 w-12 text-[var(--home-accent)]" strokeWidth={1.2} aria-hidden="true" />
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.12em]">Preview coming soon</p>
             </div>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-              {project.category}
-            </span>
-            <span className="flex items-center justify-between gap-3 font-mono text-[10px] font-bold text-[var(--text-muted)] sm:justify-end">
-              {project.year}
-              <ExternalLink className="h-3.5 w-3.5 text-[var(--home-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </span>
-          </a>
-        ))}
+          )}
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col pt-5">
+        <div className="flex items-start gap-3">
+          <span className="mt-1 font-mono text-sm font-bold text-[var(--home-accent)]">{String(index + 1).padStart(2, "0")}</span>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">{project.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{project.description}</p>
+          </div>
+          <span className="shrink-0 font-mono text-xs font-bold text-[var(--text-muted)]">{project.date}</span>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.tech.map((tech) => <DashboardTag key={tech} className="text-[var(--text-secondary)]">{tech}</DashboardTag>)}
+        </div>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-muted)] pt-4 font-mono text-xs font-bold uppercase">
+          <span className="text-[var(--text-muted)]">{project.category}</span>
+          <div className="flex flex-wrap items-center gap-4">
+            {project.preview && <button type="button" onClick={() => setShowVideo((value) => !value)} aria-label={`${showVideo ? "Stop" : "Play"} ${project.title} preview`} aria-pressed={showVideo} className="inline-flex min-h-10 items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--home-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"><Play className="h-4 w-4" aria-hidden="true" />{showVideo ? "Close preview" : "Play preview"}</button>}
+            <button type="button" onClick={onOpen} aria-label={`View details for ${project.title}`} className="inline-flex min-h-10 items-center gap-2 text-[var(--home-accent)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+          </div>
+        </div>
       </div>
     </DashboardPanel>
   );
 }
 
 export default function Projects() {
-  const [filter, setFilter] = useState<Filter>("All projects");
-  const [page, setPage] = useState(0);
   const [selected, setSelected] = useState<ProjectItem | null>(null);
-  const filtered = useMemo(
-    () =>
-      filter === "All projects"
-        ? projects
-        : projects.filter((project) => project.category === filter),
-    [filter],
-  );
-  const pageCount = Math.max(1, Math.ceil(filtered.length / 3));
-  const visible = filtered.slice(page * 3, page * 3 + 3);
-
-  const chooseFilter = (next: Filter) => {
-    setFilter(next);
-    setPage(0);
-  };
-
   useEscapeKey(Boolean(selected), () => setSelected(null));
 
   return (
-    <section
-      id="projects"
-      className="relative z-30 min-h-screen overflow-hidden bg-[var(--background)] px-4 pb-8 pt-[calc(var(--home-header-height)+32px)] text-[var(--text)] sm:px-6 lg:px-8"
-    >
-      <motion.div
-        className="mx-auto w-full max-w-[1440px] space-y-3"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.08 }}
-        transition={{ duration: 0.55 }}
-      >
-        <section className="grid gap-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.95fr)] xl:grid-cols-[minmax(0,1.5fr)_minmax(0,.7fr)_minmax(0,.7fr)]">
-          <div className="relative flex min-h-[205px] min-w-0 flex-col justify-center px-4 py-7 sm:px-8">
-            <CornerMarks />
-            <h2 className="hero-name section-title">PROJECTS</h2>
-            <div className="mt-5 max-w-[52ch]">
-              <p className="font-mono text-sm font-bold uppercase tracking-[0.14em] text-[var(--home-accent)]">
-                {"// Things I've built"}
-              </p>
-              <p className="mt-5 font-mono text-[13px] font-medium leading-6 text-[var(--text-secondary)]">
-                A collection of personal projects and experiments. Each one
-                taught me something new and pushed me to grow as a developer.
-              </p>
-            </div>
+    <section id="projects" aria-labelledby="projects-title" className="relative z-30 min-h-screen overflow-hidden bg-[var(--background)] px-4 pb-8 pt-6 text-[var(--text)] sm:px-6 lg:px-8">
+      <motion.div className="mx-auto w-full max-w-[1440px]" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.55 }}>
+        <div className="relative grid gap-6 px-4 py-7 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:items-center lg:gap-10">
+          <CornerMarks />
+          <div className="min-w-0">
+            <h2 id="projects-title" className="hero-name section-title">PROJECTS</h2>
+            <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.14em] text-[var(--home-accent)]">{"// Things I've built"}</p>
+            <p className="mt-4 max-w-[65ch] font-mono text-sm font-medium leading-6 text-[var(--text-secondary)]">A collection of personal projects and experiments. Each one taught me something new and pushed me to grow as a developer.</p>
           </div>
-
-          <DashboardPanel className="p-5 lg:p-6">
-            <Label>Filter projects</Label>
-            <div className="mt-4 space-y-1">
-              {filters.map((item) => {
-                const count =
-                  item === "All projects"
-                    ? projects.length
-                    : projects.filter((project) => project.category === item)
-                        .length;
-                return (
-                  <DashboardFilterButton
-                    key={item}
-                    active={filter === item}
-                    count={count}
-                    label={item === "All projects" ? item : `${item}s`}
-                    onClick={() => chooseFilter(item)}
-                    className="text-[11px]"
-                  />
-                );
-              })}
-            </div>
-          </DashboardPanel>
-
-          <DashboardPanel className="p-5 lg:col-span-2 lg:p-6 xl:col-span-1">
-            <Label>Explore more</Label>
-            <div className="mt-4 divide-y divide-[var(--border-muted)] border-y border-[var(--border-muted)]">
-              <a
-                href="https://github.com/tadiday"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-3 py-3 text-[var(--text-primary)] hover:text-[var(--home-accent)]"
-              >
-                <Github className="h-4 w-4 text-[var(--home-accent)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold uppercase">
-                  GitHub profile
-                </span>
-                <ExternalLink className="ml-auto h-3.5 w-3.5 text-[var(--home-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-              <a
-                href="/assets/documents/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex items-center gap-3 py-3 text-[var(--text-primary)] hover:text-[var(--home-accent)]"
-              >
-                <FileText className="h-4 w-4 text-[var(--home-accent)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold uppercase">
-                  View résumé
-                </span>
-                <ArrowRight className="ml-auto h-3.5 w-3.5 text-[var(--home-accent)] transition-transform group-hover:translate-x-1" />
-              </a>
-              <a
-                href="#contact"
-                className="group flex items-center gap-3 py-3 text-[var(--text-primary)] hover:text-[var(--home-accent)]"
-              >
-                <Mail className="h-4 w-4 text-[var(--home-accent)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-bold uppercase">
-                  Start a conversation
-                </span>
-                <ArrowRight className="ml-auto h-3.5 w-3.5 text-[var(--home-accent)] transition-transform group-hover:translate-x-1" />
-              </a>
-            </div>
-          </DashboardPanel>
-        </section>
-
-        <DashboardPanel className="p-4 sm:p-6">
-          <div className="flex items-center justify-between gap-4">
-            <Label>{filter}</Label>
-            <div className="flex items-center gap-3 font-mono text-[10px] font-bold uppercase">
-              <DashboardButton
-                onClick={() => setPage((current) => Math.max(0, current - 1))}
-                disabled={page === 0}
-                aria-label="Previous project page"
-                className="grid h-8 w-8 place-items-center text-[var(--home-accent)] disabled:pointer-events-none disabled:opacity-25"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </DashboardButton>
-              <span className="text-[var(--text-primary)]">
-                {String(page + 1).padStart(2, "0")} /{" "}
-                {String(pageCount).padStart(2, "0")}
-              </span>
-              <DashboardButton
-                onClick={() =>
-                  setPage((current) => Math.min(pageCount - 1, current + 1))
-                }
-                disabled={page >= pageCount - 1}
-                aria-label="Next project page"
-                className="grid h-8 w-8 place-items-center text-[var(--home-accent)] disabled:pointer-events-none disabled:opacity-25"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </DashboardButton>
-            </div>
-          </div>
-          <div className="mt-4 divide-y divide-[var(--border-muted)] lg:h-[500px]">
-            {visible.map((project, index) => (
-              <article
-                key={project.title}
-                role="button"
-                tabIndex={0}
-                onClick={() => setSelected(project)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ")
-                    setSelected(project);
-                }}
-                className={`${popupTriggerClassName} grid min-h-[140px] gap-5 py-4 lg:grid-cols-[44px_minmax(0,1fr)_210px] lg:items-center`}
-              >
-                <PopupTriggerCorners />
-                <span className="flex items-center gap-2 font-mono text-base font-bold text-[var(--home-accent)]">
-                  <span
-                    className="h-2 w-2 bg-[var(--home-accent)] shadow-[0_0_8px_rgba(93,167,255,.4)]"
-                    aria-hidden="true"
-                  />
-                  {String(page * 3 + index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0 lg:px-3">
-                  <h3 className="text-[26px] font-bold text-[var(--text-primary)]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-3 max-w-[82ch] text-[15px] font-medium leading-6 text-[var(--text-secondary)]">
-                    {project.description}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <DashboardTag
-                        key={tech}
-                        className="text-[var(--text-secondary)]"
-                      >
-                        {tech}
-                      </DashboardTag>
-                    ))}
-                  </div>
+          <div className="border border-[var(--border-muted)] bg-[var(--surface)] p-4 sm:p-5">
+            <Label>Selected work</Label>
+            <div className="mt-4 grid grid-cols-3 gap-3 font-mono">
+              {[
+                ["Projects", projects.length],
+                ["Web", projects.filter((project) => project.category === "Web application").length],
+                ["Mobile", projects.filter((project) => project.category === "Mobile application").length],
+              ].map(([label, count]) => (
+                <div key={label}>
+                  <p className="text-xl font-bold text-[var(--text-primary)]">{String(count).padStart(2, "0")}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">{label}</p>
                 </div>
-                <div className="border-[var(--border-muted)] font-mono uppercase lg:border-l lg:py-2 lg:pl-7">
-                  <p className="text-[13px] font-bold text-[var(--text-primary)]">
-                    {project.date}
-                  </p>
-                  <p className="mt-2 text-[11px] font-bold text-[var(--home-accent)]">
-                    {project.category}
-                  </p>
-                  <div className="mt-5">
-                    {project.github ? (
-                      <a
-                        onClick={(event) => event.stopPropagation()}
-                        href={project.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 text-[12px] font-bold text-[var(--text-primary)] hover:text-[var(--home-accent)]"
-                      >
-                        GitHub <ExternalLink className="h-4 w-4" />
-                      </a>
-                    ) : (
-                      <span className="flex items-center gap-2 text-[11px] font-semibold text-[var(--text-muted)]">
-                        <GitBranch className="h-4 w-4" />
-                        Private / pending
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-muted)] pt-4">
+              <a href="https://github.com/tadiday" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"><Github className="h-4 w-4" aria-hidden="true" /> GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+              <a href="/assets/documents/resume.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"><FileText className="h-4 w-4" aria-hidden="true" /> Resume</a>
+            </div>
           </div>
-        </DashboardPanel>
-
+        </div>
+        <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-2">
+          {projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelected(project)} />)}
+        </div>
         <ProjectArchive />
       </motion.div>
-      {selected && (
-        <ProjectModal project={selected} onClose={() => setSelected(null)} />
-      )}
+      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 }
