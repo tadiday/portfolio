@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useScroll,
@@ -14,6 +14,7 @@ import Experience from "@/components/Experience";
 import PersonalInterests from "@/components/about/PersonalInterests";
 import Contact from "@/components/Contact";
 import AIChat from "@/components/ai/AIChat";
+import CompactPortfolio from "@/components/compact/CompactPortfolio";
 
 const risingBlocks = [
   { height: "50vh", start: 0.08, end: 0.58 },
@@ -125,34 +126,96 @@ function TransitionSection({
 
 export default function Main() {
   const [aiOpen, setAiOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const requestedView = new URLSearchParams(window.location.search).get(
+      "view",
+    );
+    if (requestedView === "compact" || requestedView === "full") {
+      setCompact(requestedView === "compact");
+      try {
+        localStorage.setItem("portfolio-view", requestedView);
+      } catch {
+        // URL-based previews work without browser storage.
+      }
+      return;
+    }
+    try {
+      setCompact(localStorage.getItem("portfolio-view") === "compact");
+    } catch {
+      // The view toggle also works when browser storage is unavailable.
+    }
+  }, []);
+
+  function toggleView() {
+    const nextCompact = !compact;
+    setCompact(nextCompact);
+    const url = new URL(window.location.href);
+    url.searchParams.set("view", nextCompact ? "compact" : "full");
+    url.hash = "";
+    window.history.replaceState(window.history.state, "", url);
+    try {
+      localStorage.setItem("portfolio-view", nextCompact ? "compact" : "full");
+    } catch {
+      // Storage is optional; the URL still preserves the selected view.
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
   return (
     <div className="relative w-full max-w-screen bg-[var(--section-bg)] text-[var(--text)]">
-      <Header aiOpen={aiOpen} onAIToggle={() => setAiOpen((open) => !open)} />
+      <Header
+        aiOpen={aiOpen}
+        onAIToggle={() => setAiOpen((open) => !open)}
+        compact={compact}
+        onViewToggle={toggleView}
+      />
 
-      <div id="home" className="grid bg-[var(--section-bg)]">
-        <Home />
-        <TransitionSection id="about" number="02" label="About">
-          <About />
-        </TransitionSection>
-        <TransitionSection number="03" label="Projects" className="mt-[30vh]">
-          <Project />
-        </TransitionSection>
-        <TransitionSection number="04" label="Experience" className="mt-[30vh]">
-          <Experience />
-        </TransitionSection>
-        <TransitionSection id="life" number="05" label="Life" className="espresso-section">
-          <div className="relative z-30 bg-[var(--section-bg)] px-4 pb-8 pt-6 text-[var(--text-primary)] sm:px-6 lg:px-8">
-            <div className="mx-auto w-full max-w-[1440px]">
-              <PersonalInterests />
+      {compact ? (
+        <CompactPortfolio />
+      ) : (
+        <div id="home" className="grid bg-[var(--section-bg)]">
+          <Home />
+          <TransitionSection id="about" number="02" label="About">
+            <About />
+          </TransitionSection>
+          <TransitionSection number="03" label="Projects" className="mt-[30vh]">
+            <Project />
+          </TransitionSection>
+          <TransitionSection
+            number="04"
+            label="Experience"
+            className="mt-[30vh]"
+          >
+            <Experience />
+          </TransitionSection>
+          <TransitionSection
+            id="life"
+            number="05"
+            label="Life"
+            className="espresso-section"
+          >
+            <div className="relative z-30 bg-[var(--section-bg)] px-4 pb-8 pt-6 text-[var(--text-primary)] sm:px-6 lg:px-8">
+              <div className="mx-auto w-full max-w-[1440px]">
+                <PersonalInterests />
+              </div>
             </div>
-          </div>
-        </TransitionSection>
-        <TransitionSection number="06" label="Contact" className="espresso-section">
-          <Contact />
-        </TransitionSection>
-      </div>
-      <AIChat open={aiOpen} onOpenChange={setAiOpen} />
+          </TransitionSection>
+          <TransitionSection
+            number="06"
+            label="Contact"
+            className="espresso-section"
+          >
+            <Contact />
+          </TransitionSection>
+        </div>
+      )}
+      <AIChat
+        open={aiOpen}
+        onOpenChange={setAiOpen}
+        showMobileControls={!compact}
+      />
     </div>
   );
 }

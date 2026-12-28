@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { Shrink } from "lucide-react";
+import { Maximize2, Shrink } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import {
   PopupTriggerCorners,
@@ -22,7 +22,81 @@ const navigationLinks = [
 type HeaderProps = {
   aiOpen: boolean;
   onAIToggle: () => void;
+  compact: boolean;
+  onViewToggle: () => void;
 };
+
+function ViewToggle({
+  compact = false,
+  onToggle,
+  mobile = false,
+}: {
+  compact?: boolean;
+  onToggle: () => void;
+  mobile?: boolean;
+}) {
+  const Icon = compact ? Maximize2 : Shrink;
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={compact}
+      aria-label={compact ? "Switch to full view" : "Switch to compact view"}
+      title={compact ? "Switch to full view" : "Switch to compact view"}
+      className={
+        compact
+          ? "compact-view-toggle"
+          : `group relative grid place-items-center border border-[var(--border-strong)] bg-[var(--header-bg)] text-[var(--header-text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${mobile ? "size-13" : "size-10"}`
+      }
+    >
+      <Icon
+        className={mobile ? "size-5" : "size-3.5"}
+        strokeWidth={1.6}
+        aria-hidden="true"
+      />
+      {compact && <span>Full view</span>}
+    </button>
+  );
+}
+
+function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: HeaderProps) {
+  return (
+    <header className="compact-header">
+      <div className="compact-header-inner">
+        <a
+          href="#home"
+          className="compact-wordmark"
+          aria-label="Peter Cao, back to top"
+        >
+          <span>
+            pc<span className="text-[var(--accent)]">.</span>
+          </span>
+          <span className="compact-wordmark-label">
+            Portfolio <span>/</span> Compact
+          </span>
+        </a>
+        <nav className="compact-navigation" aria-label="Primary navigation">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="compact-header-actions">
+          <ViewToggle compact onToggle={onViewToggle} />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={onAIToggle}
+            aria-expanded={aiOpen}
+            aria-label={aiOpen ? "Close Peter AI" : "Open Peter AI"}
+            className="compact-ai-toggle"
+          >
+            {aiOpen ? "×" : "AI"}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
 
 function BuildIdentifier() {
   return (
@@ -75,8 +149,13 @@ function PrimaryNavigation({
                 </span>
                 <span className="truncate text-[8px] font-medium leading-none min-[420px]:text-[9px] sm:text-xs min-[1100px]:text-sm">
                   {label === "Experience" ? (
-                    <><span className="sm:hidden">Exp.</span><span className="hidden sm:inline">Experience</span></>
-                  ) : label}
+                    <>
+                      <span className="sm:hidden">Exp.</span>
+                      <span className="hidden sm:inline">Experience</span>
+                    </>
+                  ) : (
+                    label
+                  )}
                 </span>
                 {isActive && (
                   <>
@@ -96,29 +175,15 @@ function PrimaryNavigation({
 function AILauncher({
   open,
   onToggle,
+  onViewToggle,
 }: {
   open: boolean;
   onToggle: () => void;
+  onViewToggle: () => void;
 }) {
   return (
     <div className="hidden items-center justify-end gap-2 border-y border-r border-[var(--border-strong)] bg-[var(--header-bg)] px-3 min-[1100px]:flex">
-      <button
-        type="button"
-        disabled
-        aria-label="Compact view coming soon"
-        title="Compact view — coming soon"
-        className="group relative grid size-10 place-items-center border border-[var(--border-strong)] bg-[var(--header-bg)] text-[var(--header-text)] opacity-60"
-      >
-        <Shrink className="size-4" strokeWidth={1.6} aria-hidden="true" />
-        <span
-          className="absolute left-1 top-1 size-1.5 border-l border-t border-current"
-          aria-hidden="true"
-        />
-        <span
-          className="absolute bottom-1 right-1 size-1.5 border-b border-r border-current"
-          aria-hidden="true"
-        />
-      </button>
+      <ViewToggle onToggle={onViewToggle} />
       <ThemeToggle />
       <button
         type="button"
@@ -135,10 +200,16 @@ function AILauncher({
   );
 }
 
-export default function Header({ aiOpen, onAIToggle }: HeaderProps) {
+export default function Header({
+  aiOpen,
+  onAIToggle,
+  compact,
+  onViewToggle,
+}: HeaderProps) {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
+    if (compact) return;
     let frameId = 0;
 
     function updateActiveSection() {
@@ -158,7 +229,8 @@ export default function Header({ aiOpen, onAIToggle }: HeaderProps) {
       const contact = document.getElementById("contact");
       if (
         contact &&
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 &&
+        window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2 &&
         contact.getBoundingClientRect().top < window.innerHeight
       ) {
         currentSection = "contact";
@@ -180,23 +252,43 @@ export default function Header({ aiOpen, onAIToggle }: HeaderProps) {
       window.removeEventListener("resize", scheduleUpdate);
       if (frameId) window.cancelAnimationFrame(frameId);
     };
-  }, []);
+  }, [compact]);
+
+  if (compact) {
+    return (
+      <CompactHeader
+        aiOpen={aiOpen}
+        onAIToggle={onAIToggle}
+        compact={compact}
+        onViewToggle={onViewToggle}
+      />
+    );
+  }
 
   return (
-    <motion.header
-      className="fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5 min-[1100px]:px-3"
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55 }}
-    >
-      <div className="mx-auto grid h-[calc(var(--home-header-height)-6px)] w-full max-w-[1440px] grid-cols-1 min-[1100px]:grid-cols-[220px_minmax(0,1fr)_220px]">
-        <BuildIdentifier />
-        <PrimaryNavigation
-          activeSection={activeSection}
-          onNavigate={setActiveSection}
-        />
-        <AILauncher open={aiOpen} onToggle={onAIToggle} />
+    <>
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5 min-[1100px]:px-3"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className="mx-auto grid h-[calc(var(--home-header-height)-6px)] w-full max-w-[1440px] grid-cols-1 min-[1100px]:grid-cols-[220px_minmax(0,1fr)_220px]">
+          <BuildIdentifier />
+          <PrimaryNavigation
+            activeSection={activeSection}
+            onNavigate={setActiveSection}
+          />
+          <AILauncher
+            open={aiOpen}
+            onToggle={onAIToggle}
+            onViewToggle={onViewToggle}
+          />
+        </div>
+      </motion.header>
+      <div className="fixed bottom-[9.5rem] right-6 z-[200] min-[1100px]:hidden">
+        <ViewToggle onToggle={onViewToggle} mobile />
       </div>
-    </motion.header>
+    </>
   );
 }

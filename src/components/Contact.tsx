@@ -105,7 +105,7 @@ function ContactDirectory() {
   );
 }
 
-function ContactForm() {
+export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
 
@@ -139,11 +139,15 @@ function ContactForm() {
     }
   };
 
+  const Container = compact ? "div" : DashboardPanel;
+
   return (
-    <DashboardPanel className="h-full p-5 sm:p-7">
-      <DashboardLabel className="mb-7 text-xs font-bold">
-        Send a message
-      </DashboardLabel>
+    <Container className={compact ? "compact-contact" : "h-full p-5 sm:p-7"}>
+      {!compact && (
+        <DashboardLabel className="mb-7 text-xs font-bold">
+          Send a message
+        </DashboardLabel>
+      )}
       <form onSubmit={submitForm} className="grid gap-5">
         <label className="grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]">
           Name
@@ -188,7 +192,7 @@ function ContactForm() {
           <textarea
             name="message"
             required
-            rows={7}
+            rows={compact ? 4 : 7}
             placeholder="Write your message here..."
             className={`${inputClassName} resize-y`}
           />
@@ -210,11 +214,14 @@ function ContactForm() {
           </p>
         </div>
         <p className="flex items-center gap-2 font-mono text-xs text-[var(--text-secondary)]">
-          <Clock3 className="h-4 w-4 text-[var(--home-accent)]" aria-hidden="true" />
+          <Clock3
+            className="h-4 w-4 text-[var(--home-accent)]"
+            aria-hidden="true"
+          />
           I usually reply within 24–48 hours.
         </p>
       </form>
-    </DashboardPanel>
+    </Container>
   );
 }
 
