@@ -3,7 +3,7 @@ export type ProjectCategory =
   | "Mobile application"
   | "Experiment";
 
-export type ProjectIcon = "folder" | "globe" | "gauge" | "receipt";
+export type ProjectIcon = "folder" | "globe" | "gauge";
 
 export type ProjectItem = {
   title: string;
@@ -20,6 +20,7 @@ export type ProjectItem = {
   website: string;
   preview: string;
   poster: string;
+  posterKind?: "illustration" | "screenshot";
   icon: ProjectIcon;
 };
 
@@ -44,7 +45,8 @@ export const projects: readonly ProjectItem[] = [
     github: "",
     website: "",
     preview: "",
-    poster: "",
+    poster: "/assets/projects/odd-one-illustration.webp",
+    posterKind: "illustration",
     icon: "folder",
   },
   {
@@ -94,29 +96,6 @@ export const projects: readonly ProjectItem[] = [
     preview: "/assets/gif/traffic.mp4",
     poster: "/assets/projects/traffic.webp",
     icon: "gauge",
-  },
-  {
-    title: "Simplisplit",
-    date: "2024",
-    category: "Mobile application",
-    kind: "Product project",
-    role: "Mobile developer",
-    description:
-      "A mobile app that scans bills and helps groups split costs with friends quickly and accurately.",
-    tech: ["React Native", "Python", "Flask", "Tailwind"],
-    features: [
-      "Receipt scanning workflow",
-      "Itemized group splitting",
-      "Mobile-first interaction design",
-    ],
-    challenge:
-      "Turning imperfect receipt data into a simple and understandable splitting flow.",
-    learning: "Mobile UX, API integration, and resilient input handling.",
-    github: "",
-    website: "",
-    preview: "/assets/gif/simplisplit.mp4",
-    poster: "/assets/projects/simplisplit.webp",
-    icon: "receipt",
   },
 ];
 

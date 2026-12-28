@@ -14,7 +14,6 @@ import {
   Github,
   Globe2,
   Play,
-  ReceiptText,
   X,
 } from "lucide-react";
 import {
@@ -34,7 +33,6 @@ const projectIcons = {
   folder: FolderGit2,
   globe: Globe2,
   gauge: Gauge,
-  receipt: ReceiptText,
 } satisfies Record<ProjectIcon, typeof FolderGit2>;
 
 const projects = projectData.map((project) => ({
@@ -269,46 +267,44 @@ function ProjectArchive() {
 
 function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: number; onOpen: () => void }) {
   const [showVideo, setShowVideo] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
+  const reversed = index % 2 === 1;
 
   return (
-    <DashboardPanel className="flex h-full flex-col p-4 sm:p-5">
-      <div className="border border-[var(--border-muted)] bg-[var(--surface-raised)] p-2 sm:p-3">
-        <div className="relative grid aspect-video w-full place-items-center overflow-hidden border border-[var(--border-strong)] bg-[var(--background)]">
+    <article className={`grid items-center gap-6 border-b border-[var(--border-muted)] py-7 sm:gap-8 sm:py-9 lg:gap-10 ${reversed ? "lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]" : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)]"}`}>
+      <div className={`relative min-w-0 ${reversed ? "lg:order-2" : ""}`}>
+        <div className="relative grid aspect-video w-full place-items-center overflow-hidden rounded-md border border-[var(--border-strong)] bg-[var(--surface-raised)]">
           {showVideo && project.preview ? (
             <video autoPlay muted controls playsInline preload="metadata" poster={project.poster} aria-label={`${project.title} video preview`} className="absolute inset-0 h-full w-full object-contain">
               <source src={project.preview} type="video/mp4" />
             </video>
-          ) : project.poster ? (
-            <Image src={project.poster} alt={`${project.title} project preview`} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-contain" />
+          ) : project.poster && !posterFailed ? (
+            <Image src={project.poster} alt={`${project.title} ${project.posterKind === "illustration" ? "concept illustration" : "project preview"}`} fill unoptimized sizes="(min-width: 1024px) 55vw, 90vw" onError={() => setPosterFailed(true)} className={project.posterKind === "illustration" ? "object-cover" : "object-contain"} />
           ) : (
             <div className="grid justify-items-center gap-3 px-6 text-center text-[var(--text-secondary)]">
               <project.Icon className="h-12 w-12 text-[var(--home-accent)]" strokeWidth={1.2} aria-hidden="true" />
               <p className="font-mono text-xs font-bold uppercase tracking-[0.12em]">Preview coming soon</p>
             </div>
           )}
+          {project.posterKind === "illustration" && !posterFailed && !showVideo && <span className="absolute bottom-3 left-3 bg-black/75 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-white">Concept illustration</span>}
         </div>
       </div>
-      <div className="flex flex-1 flex-col pt-5">
-        <div className="flex items-start gap-3">
-          <span className="mt-1 font-mono text-sm font-bold text-[var(--home-accent)]">{String(index + 1).padStart(2, "0")}</span>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-xl font-bold text-[var(--text-primary)] sm:text-2xl">{project.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{project.description}</p>
-          </div>
-          <span className="shrink-0 font-mono text-xs font-bold text-[var(--text-muted)]">{project.date}</span>
+      <div className={`min-w-0 ${reversed ? "lg:order-1" : ""}`}>
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+          <span><span className="text-[var(--home-accent)]">{String(index + 1).padStart(2, "0")}</span> / {project.category}</span>
+          <span>{project.date}</span>
         </div>
-        <div className="mt-4 flex flex-wrap gap-2">
+        <h3 className="mt-4 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">{project.title}</h3>
+        <p className="mt-4 max-w-[52ch] text-base leading-7 text-[var(--text-secondary)]">{project.description}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((tech) => <DashboardTag key={tech} className="text-[var(--text-secondary)]">{tech}</DashboardTag>)}
         </div>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-muted)] pt-4 font-mono text-xs font-bold uppercase">
-          <span className="text-[var(--text-muted)]">{project.category}</span>
-          <div className="flex flex-wrap items-center gap-4">
-            {project.preview && <button type="button" onClick={() => setShowVideo((value) => !value)} aria-label={`${showVideo ? "Stop" : "Play"} ${project.title} preview`} aria-pressed={showVideo} className="inline-flex min-h-10 items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--home-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"><Play className="h-4 w-4" aria-hidden="true" />{showVideo ? "Close preview" : "Play preview"}</button>}
-            <button type="button" onClick={onOpen} aria-label={`View details for ${project.title}`} className="inline-flex min-h-10 items-center gap-2 text-[var(--home-accent)] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
-          </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={onOpen} aria-label={`View details for ${project.title}`} className="inline-flex min-h-11 items-center gap-3 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 font-mono text-xs font-bold uppercase text-[var(--background)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+          {project.preview && <button type="button" onClick={() => setShowVideo((value) => !value)} aria-label={`${showVideo ? "Stop" : "Play"} ${project.title} preview`} aria-pressed={showVideo} className="inline-flex min-h-11 items-center gap-2 border border-[var(--border-strong)] px-4 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"><Play className="h-4 w-4" aria-hidden="true" />{showVideo ? "Close preview" : "Play preview"}</button>}
         </div>
       </div>
-    </DashboardPanel>
+    </article>
   );
 }
 
@@ -332,7 +328,7 @@ export default function Projects() {
               {[
                 ["Projects", projects.length],
                 ["Web", projects.filter((project) => project.category === "Web application").length],
-                ["Mobile", projects.filter((project) => project.category === "Mobile application").length],
+                ["Archived", archivedProjects.length],
               ].map(([label, count]) => (
                 <div key={label}>
                   <p className="text-xl font-bold text-[var(--text-primary)]">{String(count).padStart(2, "0")}</p>
@@ -346,7 +342,7 @@ export default function Projects() {
             </div>
           </div>
         </div>
-        <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-2">
+        <div className="mt-5 border-t border-[var(--border-muted)]">
           {projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} onOpen={() => setSelected(project)} />)}
         </div>
         <ProjectArchive />

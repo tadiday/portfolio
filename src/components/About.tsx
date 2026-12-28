@@ -172,6 +172,20 @@ function LatestNews() {
   const isProject = activeTab === "project";
   const latestExperience = experiences[0];
   const latestProject = projects[0];
+  const views = [
+    {
+      id: "project",
+      title: latestProject.title,
+      metadata: "Personal project · Latest release · Aug 2026",
+      description: latestProject.description,
+    },
+    {
+      id: "experience",
+      title: latestExperience.title,
+      metadata: `${latestExperience.company} · ${latestExperience.type} · ${latestExperience.start} – ${latestExperience.end}`,
+      description: latestExperience.bullets[0],
+    },
+  ] as const;
 
   return (
     <Panel className="h-full min-h-[220px]">
@@ -186,29 +200,26 @@ function LatestNews() {
           Latest experience
         </TabButton>
       </div>
-      <div className="flex min-h-[122px] flex-col pt-4">
-        <div className="min-w-0">
-          <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">
-            {isProject ? latestProject.title : latestExperience.title}
-          </h3>
-          <p className="mt-1 font-mono text-[11px] font-semibold uppercase text-[var(--accent)]">
-            {isProject
-              ? "Personal project · Latest release · Aug 2026"
-              : `${latestExperience.company} · ${latestExperience.type} · ${latestExperience.start} – ${latestExperience.end}`}
-          </p>
-          <p className="mt-2 line-clamp-2 text-xs font-medium leading-5 text-[var(--text-soft)]">
-            {isProject
-              ? latestProject.description
-              : latestExperience.bullets[0]}
-          </p>
-        </div>
+      <div className="grid">
+        {views.map((view) => {
+          const active = activeTab === view.id;
+          return (
+            <div key={view.id} className={`col-start-1 row-start-1 ${active ? "" : "invisible"}`} aria-hidden={!active} inert={!active}>
+              <div className="min-h-[122px] pt-4">
+                <h3 className="text-base font-bold text-[var(--text-primary)] sm:text-lg">{view.title}</h3>
+                <p className="mt-1 font-mono text-[11px] font-semibold uppercase text-[var(--accent)]">{view.metadata}</p>
+                <p className="mt-2 line-clamp-2 text-xs font-medium leading-5 text-[var(--text-soft)]">{view.description}</p>
+              </div>
+              {view.id === "project" && (
+                <div className="mt-3 border-t border-[var(--border-muted)] pt-3">
+                  <p className="font-mono text-xs text-[var(--text-secondary)]">{latestProject.tech.slice(0, 3).join(" / ")}</p>
+                  <a href="#projects" className="mt-3 inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--accent)] underline-offset-4 hover:underline">View projects <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
-      {isProject && (
-        <div className="mt-3 border-t border-[var(--border-muted)] pt-3">
-          <p className="font-mono text-xs text-[var(--text-secondary)]">{latestProject.tech.slice(0, 3).join(" / ")}</p>
-          <a href="#projects" className="mt-3 inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--accent)] underline-offset-4 hover:underline">View projects <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-        </div>
-      )}
     </Panel>
   );
 }
@@ -217,7 +228,7 @@ function SkillsPanel() {
   const [activeTab, setActiveTab] = useState<"skills" | "learning">("skills");
 
   return (
-    <Panel>
+    <Panel className="flex h-full flex-col">
       <div className="flex items-center gap-1 border-b border-[var(--border-muted)] pb-3">
         <TabButton
           active={activeTab === "skills"}
@@ -233,11 +244,11 @@ function SkillsPanel() {
         </TabButton>
       </div>
       {activeTab === "skills" ? (
-        <div className="mt-3 grid grid-cols-2 content-start gap-2 md:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-3 grid flex-1 auto-rows-fr grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
           {skills.map(([label, Icon]) => (
             <div
               key={label}
-              className="relative grid h-[60px] place-items-center border border-[var(--border-strong)] p-2"
+              className="relative grid min-h-[60px] place-items-center border border-[var(--border-strong)] p-2"
             >
               <Icon
                 className="text-xl text-[var(--accent)]"
@@ -251,11 +262,11 @@ function SkillsPanel() {
           ))}
         </div>
       ) : (
-        <div className="mt-3 grid grid-cols-2 content-start gap-2 md:grid-cols-4">
+        <div className="mt-3 grid flex-1 auto-rows-fr grid-cols-2 gap-2">
           {learningTopics.map(([label, Icon]) => (
             <div
               key={label}
-              className="relative grid h-[60px] place-items-center border border-[var(--border-strong)] p-2"
+              className="relative grid min-h-[60px] place-items-center border border-[var(--border-strong)] p-2"
             >
               <Icon
                 className="text-xl text-[var(--accent)]"
