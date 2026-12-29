@@ -30,6 +30,7 @@ import {
   DashboardPanel,
 } from "@/components/ui/DashboardPrimitives";
 import ContributionActivity from "@/components/activity/ContributionActivity";
+import { getExperienceDateRange } from "@/lib/experience";
 import { experiences } from "@/data/experience";
 import { projects } from "@/data/projects";
 
@@ -182,7 +183,7 @@ function LatestNews() {
     {
       id: "experience",
       title: latestExperience.title,
-      metadata: `${latestExperience.company} · ${latestExperience.type} · ${latestExperience.start} – ${latestExperience.end}`,
+      metadata: `${latestExperience.company} · ${latestExperience.type} · ${getExperienceDateRange(latestExperience)}`,
       description: latestExperience.bullets[0],
     },
   ] as const;

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -19,21 +19,28 @@ import { experiences, type ExperienceItem } from "@/data/experience";
 import { archivedProjects, projects, type ProjectItem } from "@/data/projects";
 import profile from "@/data/profile.json";
 import skills from "@/data/skills.json";
+import { getExperienceDateRange, isUpcomingExperience } from "@/lib/experience";
 import "./compact.css";
 
 const work = experiences.filter((item) => item.type !== "Education");
 const selectedWork = work.filter(
   (item) =>
-    ["Internship", "Part-time internship", "Co-op", "Contract"].includes(
-      item.type,
-    ) || item.title === "Undergraduate Teaching Assistant",
+    [
+      "Full-time",
+      "Internship",
+      "Part-time internship",
+      "Co-op",
+      "Contract",
+    ].includes(item.type) || item.title === "Undergraduate Teaching Assistant",
 );
 const additionalWork = work.filter((item) => !selectedWork.includes(item));
 const education = experiences.filter(
   (item) =>
     item.type === "Education" && item.title !== "Advanced Studies Diploma",
 );
-const currentRole = work.find((item) => item.end === "Present");
+const currentRole =
+  work.find((item) => item.end === "Present" && !isUpcomingExperience(item)) ??
+  work.find((item) => isUpcomingExperience(item));
 const currentDegree = education.find((item) => item.end === "Present");
 
 const socialLinks = [
@@ -108,32 +115,62 @@ function BulletList({ items }: { items: readonly string[] }) {
   );
 }
 
+function EntryHeader({
+  title,
+  date,
+  children,
+}: {
+  title: string;
+  date: string;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="compact-entry-header">
+      <div className="compact-entry-heading">
+        <h3>{title}</h3>
+        <span className="compact-date">{date}</span>
+      </div>
+      {children && <div className="compact-entry-meta">{children}</div>}
+    </header>
+  );
+}
+
 function ExperienceEntry({ item }: { item: ExperienceItem }) {
-  const moreBullets = item.bullets.slice(2);
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
+  const remainingCount = Math.max(0, item.bullets.length - 2);
+  const toggleLabel = expanded
+    ? "Show less"
+    : `Show ${remainingCount} more ${remainingCount === 1 ? "detail" : "details"}`;
   return (
     <article className="compact-entry">
-      <div className="compact-entry-heading">
-        <h3>{item.title}</h3>
-        <span className="compact-date">
-          {item.start} — {item.end}
-        </span>
-      </div>
-      <div className="compact-entry-meta">
+      <EntryHeader title={item.title} date={getExperienceDateRange(item)}>
         <a href={item.link} target="_blank" rel="noopener noreferrer">
           {item.company}
           <ArrowUpRight size={11} aria-hidden="true" />
         </a>
         <span className="compact-role-type">{item.type}</span>
-      </div>
-      <BulletList items={item.bullets.slice(0, 2)} />
-      {moreBullets.length > 0 && (
-        <details className="compact-details compact-entry-details">
-          <summary>
-            More about this role <ChevronDown size={12} aria-hidden="true" />
-          </summary>
-          <BulletList items={moreBullets} />
+      </EntryHeader>
+      <div id={detailsId}>
+        <BulletList
+          items={expanded ? item.bullets : item.bullets.slice(0, 2)}
+        />
+        {expanded && item.skills.length > 0 && (
           <p className="compact-tech">{item.skills.join(" · ")}</p>
-        </details>
+        )}
+      </div>
+      {remainingCount > 0 && (
+        <button
+          type="button"
+          className="compact-role-toggle"
+          aria-expanded={expanded}
+          aria-controls={detailsId}
+          aria-label={`${toggleLabel} about ${item.title}`}
+          onClick={() => setExpanded((current) => !current)}
+        >
+          {toggleLabel}
+          <ChevronDown size={12} aria-hidden="true" />
+        </button>
       )}
     </article>
   );
@@ -142,10 +179,7 @@ function ExperienceEntry({ item }: { item: ExperienceItem }) {
 function ProjectEntry({ project }: { project: ProjectItem }) {
   return (
     <article className="compact-entry compact-project">
-      <div className="compact-entry-heading">
-        <h3>{project.title}</h3>
-        <span className="compact-date">{project.date}</span>
-      </div>
+      <EntryHeader title={project.title} date={project.date} />
       <p className="compact-project-description">{project.description}</p>
       <div className="compact-tech">
         {project.tech.map((technology) => (
@@ -238,7 +272,9 @@ export default function CompactPortfolio() {
         <div className="compact-current">
           {currentRole && (
             <div>
-              <span className="compact-eyebrow">Currently</span>
+              <span className="compact-eyebrow">
+                {isUpcomingExperience(currentRole) ? "Upcoming" : "Currently"}
+              </span>
               <p>
                 {currentRole.title}
                 <span>{currentRole.company}</span>
@@ -328,19 +364,13 @@ export default function CompactPortfolio() {
       >
         {education.map((item) => (
           <article className="compact-entry" key={item.title}>
-            <div className="compact-entry-heading">
-              <h3>{item.title}</h3>
-              <span className="compact-date">
-                {item.start} — {item.end}
-              </span>
-            </div>
-            <div className="compact-entry-meta">
+            <EntryHeader title={item.title} date={getExperienceDateRange(item)}>
               <a href={item.link} target="_blank" rel="noopener noreferrer">
                 {item.company}
                 <ArrowUpRight size={11} aria-hidden="true" />
               </a>
               <span>{item.location}</span>
-            </div>
+            </EntryHeader>
             <p className="compact-education-description">{item.bullets[0]}</p>
           </article>
         ))}

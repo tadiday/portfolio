@@ -15,6 +15,7 @@ import {
   type ExperienceItem,
   type ExperienceKind,
 } from "@/data/experience";
+import { getExperienceDateRange, isUpcomingExperience } from "@/lib/experience";
 
 const experienceFilters = [
   "All experience",
@@ -155,6 +156,7 @@ function ExperienceCard({
   index: number;
 }) {
   const [open, setOpen] = useState(false);
+  const upcoming = isUpcomingExperience(experience);
   const detailsId = `experience-details-${index}`;
   const categoryLabel =
     experience.type === "Co-op" || experience.type === "Internship"
@@ -171,7 +173,7 @@ function ExperienceCard({
     >
       <span
         className={`absolute -left-[53px] top-[43px] z-10 hidden h-3 w-3 -translate-y-1/2 lg:block ${
-          experience.end === "Present"
+          experience.end === "Present" && !upcoming
             ? "bg-[#35d07f] shadow-[0_0_10px_rgba(53,208,127,.45)]"
             : "bg-[var(--home-accent)] shadow-[0_0_10px_rgba(93,167,255,.35)]"
         }`}
@@ -185,9 +187,7 @@ function ExperienceCard({
       <DashboardPanel className="p-4">
         <div className="grid gap-3 lg:grid-cols-[165px_minmax(0,1fr)_180px] lg:items-center lg:gap-5">
           <div className="whitespace-nowrap font-mono text-[11px] font-bold uppercase leading-6 text-[var(--text-primary)] lg:flex lg:h-full lg:items-center lg:border-r lg:border-[var(--border-muted)] lg:pr-5">
-            <p>
-              {experience.start} - {experience.end}
-            </p>
+            <p>{getExperienceDateRange(experience)}</p>
           </div>
 
           <div className="min-w-0">

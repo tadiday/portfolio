@@ -6,7 +6,8 @@ export type ExperienceKind =
   | "Internship"
   | "Part-time internship"
   | "Contract"
-  | "Part-time";
+  | "Part-time"
+  | "Full-time";
 
 export type ExperienceItem = {
   start: string;
@@ -22,17 +23,43 @@ export type ExperienceItem = {
 
 export const experiences: readonly ExperienceItem[] = [
   {
-    start: "Sep 2026",
+    start: "Jan 2027",
     end: "Present",
+    title: "IT Specialist (AI)",
+    company: "U.S. General Services Administration (GSA)",
+    location: "Washington, DC",
+    type: "Full-time",
+    link: "https://www.gsa.gov/",
+    bullets: [
+      "GSA IT Specialist (AI)",
+      "Grade: GS-14",
+    ],
+    skills: [],
+  },
+
+  {
+    start: "Sep 2026",
+    end: "Dec 2026",
     title: "Student Trainee (Information Technology)",
     company: "U.S. Government Accountability Office (GAO)",
     location: "Washington, DC",
     type: "Internship",
     link: "https://www.gao.gov/",
     bullets: [
-      "Part-time information technology internship (GS-2299-7) at the U.S. Government Accountability Office in Washington, DC, starting September 2026.",
+      "Reviewed existing AI evaluation results and researched testing methodologies for an enterprise RAG-based assistant.",
+      "Developed recommendations for automated AI evaluation, regression testing, and continuous performance monitoring.",
+      "Analyzed enterprise workflows to identify opportunities for AI-driven automation and process optimization.",
+      "Grade: GS-7",
     ],
-    skills: [],
+    skills: [
+      "Generative AI",
+      "RAG",
+      "AI Evaluation",
+      "Azure AI Foundry",
+      "Azure AI Search",
+      "Process Analysis",
+      "Technical Research",
+    ],
   },
 
   {
