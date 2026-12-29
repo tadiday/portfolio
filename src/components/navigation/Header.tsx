@@ -45,7 +45,7 @@ function ViewToggle({
       title={compact ? "Switch to full view" : "Switch to compact view"}
       className={
         compact
-          ? "compact-view-toggle"
+          ? "group compact-view-toggle"
           : `group relative grid place-items-center border border-[var(--border-strong)] bg-[var(--header-bg)] text-[var(--header-text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${mobile ? "size-13" : "size-10"}`
       }
     >
@@ -55,6 +55,7 @@ function ViewToggle({
         aria-hidden="true"
       />
       {compact && <span>Full view</span>}
+      {compact && <PopupTriggerCorners />}
     </button>
   );
 }
@@ -65,20 +66,27 @@ function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: HeaderProps) {
       <div className="compact-header-inner">
         <a
           href="#home"
-          className="compact-wordmark"
+          className="group compact-wordmark"
           aria-label="Peter Cao, back to top"
         >
           <span>
-            pc<span className="text-[var(--accent)]">.</span>
+            PC<span className="text-[var(--accent)]">/</span>
           </span>
           <span className="compact-wordmark-label">
             Portfolio <span>/</span> Compact
           </span>
+          <PopupTriggerCorners />
         </a>
         <nav className="compact-navigation" aria-label="Primary navigation">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Work</a>
-          <a href="#contact">Contact</a>
+          <a href="#experience">
+            <span aria-hidden="true">01</span>Experience
+          </a>
+          <a href="#projects">
+            <span aria-hidden="true">02</span>Projects
+          </a>
+          <a href="#contact">
+            <span aria-hidden="true">05</span>Contact
+          </a>
         </nav>
         <div className="compact-header-actions">
           <ViewToggle compact onToggle={onViewToggle} />
@@ -88,9 +96,10 @@ function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: HeaderProps) {
             onClick={onAIToggle}
             aria-expanded={aiOpen}
             aria-label={aiOpen ? "Close Peter AI" : "Open Peter AI"}
-            className="compact-ai-toggle"
+            className="group compact-ai-toggle"
           >
-            {aiOpen ? "×" : "AI"}
+            <PopupTriggerCorners />
+            {aiOpen ? "X" : "AI"}
           </button>
         </div>
       </div>

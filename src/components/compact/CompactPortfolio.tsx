@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import {
-  ArrowDown,
   ArrowUpRight,
   ChevronDown,
   Download,
@@ -12,10 +11,15 @@ import {
   MapPin,
 } from "lucide-react";
 import { ContactForm } from "@/components/Contact";
+import {
+  CornerMarks,
+  DashboardPanel,
+} from "@/components/ui/DashboardPrimitives";
 import { experiences, type ExperienceItem } from "@/data/experience";
 import { archivedProjects, projects, type ProjectItem } from "@/data/projects";
 import profile from "@/data/profile.json";
 import skills from "@/data/skills.json";
+import "./compact.css";
 
 const work = experiences.filter((item) => item.type !== "Education");
 const selectedWork = work.filter(
@@ -62,11 +66,18 @@ function Section({
       aria-labelledby={`${id}-title`}
     >
       <div className="compact-section-heading">
-        <span className="compact-eyebrow">/{number}</span>
+        <span className="compact-eyebrow">
+          {"// "}
+          {number}
+        </span>
         <h2 id={`${id}-title`}>{title}</h2>
         {note && <p>{note}</p>}
       </div>
-      <div className="compact-section-content">{children}</div>
+      <DashboardPanel
+        className={`compact-section-content${id === "contact" ? " espresso-section" : ""}`}
+      >
+        {children}
+      </DashboardPanel>
     </section>
   );
 }
@@ -136,7 +147,11 @@ function ProjectEntry({ project }: { project: ProjectItem }) {
         <span className="compact-date">{project.date}</span>
       </div>
       <p className="compact-project-description">{project.description}</p>
-      <p className="compact-tech">{project.tech.join(" · ")}</p>
+      <div className="compact-tech">
+        {project.tech.map((technology) => (
+          <span key={technology}>{technology}</span>
+        ))}
+      </div>
       <div className="compact-project-actions">
         <details className="compact-details compact-project-details">
           <summary>
@@ -186,36 +201,40 @@ export default function CompactPortfolio() {
   return (
     <main id="home" className="compact-portfolio">
       <header className="compact-intro">
-        <div className="compact-intro-topline">
-          <p className="compact-eyebrow">
-            <span className="compact-accent-line" /> Software engineer
+        <DashboardPanel className="compact-hero-panel">
+          <div className="compact-intro-topline">
+            <p className="compact-eyebrow">
+              <span className="compact-accent-line" /> Software engineer
+            </p>
+            <span className="compact-location">
+              <MapPin size={12} aria-hidden="true" /> {profile.location}
+            </span>
+          </div>
+          <div className="compact-name-frame">
+            <CornerMarks />
+            <h1 className="hero-name">PETER CAO</h1>
+          </div>
+          <p className="compact-intro-description">
+            I build thoughtful interfaces
+            <br className="hidden sm:block" /> and the systems behind them.
           </p>
-          <span className="compact-location">
-            <MapPin size={12} aria-hidden="true" /> {profile.location}
-          </span>
-        </div>
-        <h1>
-          Peter Cao<span>.</span>
-        </h1>
-        <p className="compact-intro-description">
-          I build thoughtful interfaces
-          <br className="hidden sm:block" /> and the systems behind them.
-        </p>
-        <p className="compact-intro-bio">
-          Virginia Tech CS graduate, now pursuing my master&apos;s at George
-          Mason. My work spans full-stack development, systems, and practical
-          applications of AI.
-        </p>
-        <div className="compact-intro-links">
-          <a
-            href="/assets/documents/resume.pdf"
-            download
-            className="compact-resume-link"
-          >
-            <Download size={14} aria-hidden="true" /> Download résumé
-          </a>
-          <SocialLinks />
-        </div>
+          <p className="compact-intro-bio">
+            Virginia Tech CS graduate, now pursuing my master&apos;s at George
+            Mason. My work spans full-stack development, systems, and practical
+            applications of AI.
+          </p>
+          <div className="compact-intro-links">
+            <a
+              href="/assets/documents/resume.pdf"
+              download
+              className="compact-resume-link"
+            >
+              <CornerMarks />
+              <Download size={14} aria-hidden="true" /> Download résumé
+            </a>
+            <SocialLinks />
+          </div>
+        </DashboardPanel>
         <div className="compact-current">
           {currentRole && (
             <div>
@@ -236,22 +255,6 @@ export default function CompactPortfolio() {
             </div>
           )}
         </div>
-        <nav className="compact-index" aria-label="Compact section index">
-          <span className="compact-eyebrow">Explore</span>
-          {[
-            ["01", "Experience", "experience"],
-            ["02", "Work", "projects"],
-            ["03", "Education", "education"],
-            ["04", "Skills", "skills"],
-            ["05", "Contact", "contact"],
-          ].map(([number, label, id]) => (
-            <a key={id} href={`#${id}`}>
-              <span>{number}</span>
-              {label}
-            </a>
-          ))}
-          <ArrowDown size={13} aria-hidden="true" />
-        </nav>
       </header>
 
       <Section
@@ -285,7 +288,7 @@ export default function CompactPortfolio() {
       <Section
         id="projects"
         number="02"
-        title="Selected work"
+        title="Projects"
         note="Ideas turned into software."
       >
         {projects.map((project) => (
@@ -363,7 +366,7 @@ export default function CompactPortfolio() {
       <Section
         id="contact"
         number="05"
-        title="Let’s talk"
+        title="Contact"
         note="A good place to start."
       >
         <p className="compact-contact-intro">
