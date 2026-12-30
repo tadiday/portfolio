@@ -795,3 +795,26 @@
     margin: 6px 0 0;
   }
 }
+
+.compact-mobile-navigation { display: none; }
+@media (max-width: 767px) {
+  .compact-mobile-navigation {
+    display: flex;
+    overflow-x: auto;
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid var(--border-strong);
+    border-top: 0;
+    background: var(--header-bg);
+  }
+  .compact-mobile-navigation a {
+    flex: 0 0 auto;
+    padding: 12px;
+    color: var(--header-text);
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+  .compact-mobile-navigation a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .compact-portfolio { padding-top: 122px; }
+  .compact-section { scroll-margin-top: 125px; }
+}

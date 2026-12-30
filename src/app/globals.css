@@ -402,6 +402,21 @@ html.lenis body {
   transform: translateX(-50%);
 }
 
+/* Echo the dial's scale on the hero's center axis. */
+.hero-center-scale {
+  position: absolute;
+  top: calc(13% + 38px);
+  left: 50%;
+  width: 80px;
+  height: 5px;
+  color: var(--home-muted);
+  opacity: .45;
+  background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 10px);
+  mask-image: linear-gradient(to right, transparent, #000 20% 80%, transparent);
+  transform: translateX(-50%);
+}
+@media (max-width: 1099px) { .hero-center-scale { display: none; } }
+
 .hero-scroll-cue {
   bottom: 7%;
   left: 50%;
@@ -491,4 +506,19 @@ html.lenis body {
     display: none;
   }
 
+}
+
+@media (min-width: 1100px) {
+  #about, #projects, #experience, #life, #contact { scroll-margin-top: 120px; }
+}
+
+.math-transition-scale {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  opacity: .45;
+  background: repeating-linear-gradient(to right, var(--home-accent) 0 1px, transparent 1px 24px);
+  pointer-events: none;
 }

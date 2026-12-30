@@ -46,6 +46,7 @@ function RisingBlock({
       className="relative block w-full border-t border-[#34383d]"
       style={{ height: block.height, y, backgroundColor: "var(--section-bg)" }}
     >
+      <span className="math-transition-scale" aria-hidden="true" />
       <span className="absolute left-2 top-2 h-2 w-2 border-l border-t border-[var(--home-accent)]" />
       <span className="absolute right-2 top-2 font-mono text-[8px] font-bold text-[var(--home-accent)]">
         0{index + 1}

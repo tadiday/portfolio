@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { Maximize2, Shrink } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import DialNavigation from "./DialNavigation";
 import {
   PopupTriggerCorners,
   popupTriggerClassName,
@@ -103,26 +104,13 @@ function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: HeaderProps) {
           </button>
         </div>
       </div>
+      <nav className="compact-mobile-navigation" aria-label="Compact sections">
+        {[
+          ["Home", "#home"], ["Experience", "#experience"], ["Projects", "#projects"],
+          ["Education", "#education"], ["Skills", "#skills"], ["Contact", "#contact"],
+        ].map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
     </header>
-  );
-}
-
-function BuildIdentifier() {
-  return (
-    <div className="relative hidden min-w-0 items-center border border-[var(--border-strong)] bg-[var(--header-bg)] px-4 font-mono uppercase text-[var(--header-text)] min-[1100px]:flex">
-      <span className="mr-3 size-1.5 bg-[var(--accent)]" aria-hidden="true" />
-      <span className="truncate text-[10px] tracking-[0.1em]">
-        Portfolio / 2026
-      </span>
-      <span
-        className="absolute left-1.5 top-1.5 size-1.5 border-l border-t border-[var(--accent)]"
-        aria-hidden="true"
-      />
-      <span
-        className="absolute bottom-1.5 right-1.5 size-1.5 border-b border-r border-[var(--header-text)]"
-        aria-hidden="true"
-      />
-    </div>
   );
 }
 
@@ -191,7 +179,7 @@ function AILauncher({
   onViewToggle: () => void;
 }) {
   return (
-    <div className="hidden items-center justify-end gap-2 border-y border-r border-[var(--border-strong)] bg-[var(--header-bg)] px-3 min-[1100px]:flex">
+    <div className="header-actions hidden items-center justify-end gap-2 border-y border-r border-[var(--border-strong)] bg-[var(--header-bg)] px-3 min-[1100px]:col-start-3 min-[1100px]:flex min-[1100px]:border-l">
       <ViewToggle onToggle={onViewToggle} />
       <ThemeToggle />
       <button
@@ -277,17 +265,15 @@ export default function Header({
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5 min-[1100px]:px-3"
+        className="full-header fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5 min-[1100px]:hidden"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
       >
-        <div className="mx-auto grid h-[calc(var(--home-header-height)-6px)] w-full max-w-[1440px] grid-cols-1 min-[1100px]:grid-cols-[220px_minmax(0,1fr)_220px]">
-          <BuildIdentifier />
-          <PrimaryNavigation
-            activeSection={activeSection}
-            onNavigate={setActiveSection}
-          />
+        <div className="desktop-header-inner mx-auto grid h-[calc(var(--home-header-height)-6px)] w-full max-w-[1440px] grid-cols-1 min-[1100px]:max-w-none min-[1100px]:grid-cols-[220px_minmax(0,1fr)_220px]">
+          <div className="h-full min-[1100px]:hidden">
+            <PrimaryNavigation activeSection={activeSection} onNavigate={setActiveSection} />
+          </div>
           <AILauncher
             open={aiOpen}
             onToggle={onAIToggle}
@@ -295,6 +281,9 @@ export default function Header({
           />
         </div>
       </motion.header>
+      <div className="hidden min-[1100px]:block">
+        <DialNavigation links={navigationLinks} activeSection={activeSection} onNavigate={setActiveSection} aiOpen={aiOpen} onAIToggle={onAIToggle} onViewToggle={onViewToggle} />
+      </div>
       <div className="fixed bottom-[9.5rem] right-6 z-[200] min-[1100px]:hidden">
         <ViewToggle onToggle={onViewToggle} mobile />
       </div>

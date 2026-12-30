@@ -27,6 +27,7 @@ function HeroDecorations() {
         <span className="hero-crosshair hero-crosshair-left">+</span>
         <span className="hero-crosshair hero-crosshair-right">+</span>
         <span className="hero-crosshair hero-crosshair-top">+</span>
+        <span className="hero-center-scale" />
         <span className="hero-scroll-cue">
           <motion.span
             className="block"
@@ -54,7 +55,7 @@ function HeroTitle() {
       >
         <span className="hero-bracket hero-bracket-top-left" aria-hidden="true" />
         <span className="hero-bracket hero-bracket-top-right" aria-hidden="true" />
-        <h1 id="home-title" className="hero-name text-[clamp(3.6rem,20vw,6rem)] sm:text-[clamp(4rem,11.2vw,10.75rem)]">
+        <h1 id="home-title" className="hero-name text-[clamp(2.25rem,12vw,6rem)] sm:text-[clamp(4rem,11.2vw,10.75rem)]">
           PETER CAO
         </h1>
         <span className="hero-bracket hero-bracket-bottom-left" aria-hidden="true" />
@@ -114,7 +115,7 @@ export default function Home() {
   return (
     <section className="home-page relative grid min-h-[100svh] overflow-hidden bg-[var(--home-bg)] text-[var(--home-text)] [isolation:isolate]" aria-labelledby="home-title">
       <HeroDecorations />
-      <main className="home-content z-[2] flex w-[91vw] max-w-[1080px] place-self-center flex-col items-center pb-[calc(var(--home-status-height)+10px)] pt-[calc(var(--home-header-height)+28px)] text-center sm:w-[88vw] sm:pb-[calc(var(--home-status-height)+18px)]">
+      <main className="home-content z-[2] flex w-[91vw] max-w-[1080px] place-self-center flex-col items-center pb-[calc(var(--home-status-height)+10px)] pt-[calc(var(--home-header-height)+28px)] text-center sm:w-[88vw] sm:pb-[calc(var(--home-status-height)+18px)] min-[1100px]:pt-[calc(var(--home-header-height)+70px)]">
         <HeroTitle />
         <HeroDivider />
         <motion.p className="mt-[clamp(16px,2.4vh,26px)] w-[min(340px,90vw)] font-mono text-[clamp(11px,1.05vw,15px)] leading-[1.65] tracking-[0.025em] text-[var(--text-secondary)] sm:w-auto sm:leading-[1.8]" {...reveal} transition={{ delay: 0.65, duration: 0.5 }}>
