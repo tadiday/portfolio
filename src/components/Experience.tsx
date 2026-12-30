@@ -46,7 +46,7 @@ function getExperienceYear(experience: ExperienceItem) {
 
 function ExperienceHeader() {
   return (
-    <div className="relative flex min-h-[210px] flex-col justify-center px-4 py-7 sm:px-8 lg:[&>span:first-child]:left-[26px] lg:[&>span:nth-child(3)]:left-[26px] xl:flex-row xl:items-center xl:gap-10">
+    <div className="section-title-grid relative flex min-h-[180px] flex-col justify-center px-4 py-7 sm:px-8 xl:flex-row xl:items-center xl:justify-start xl:gap-10">
       <CornerMarks />
       <h2 className="hero-name section-title">EXPERIENCE</h2>
       <div className="mt-5 max-w-[46ch] xl:mt-0">

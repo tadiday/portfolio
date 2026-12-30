@@ -104,24 +104,19 @@ function TabButton({
 
 function AboutIntro() {
   return (
-    <div className="relative flex min-w-0 flex-col justify-center px-4 py-6 sm:px-7 xl:py-5">
-      <CornerMarks />
+    <div className="min-w-0">
       <h2 id="about-title" className="hero-name section-title">
         ABOUT
       </h2>
-      <p className="mt-4 font-mono text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+      <p className="mt-3 font-mono text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
         {"// Get to know me"}
       </p>
-      <p className="mt-4 max-w-[52ch] font-mono text-[13px] font-medium leading-6 text-[var(--text-soft)]">
+      <p className="mt-3 max-w-[80ch] font-mono text-[13px] font-medium leading-6 text-[var(--text-soft)]">
         I&apos;m a software engineer who enjoys turning complex problems into
         clean, reliable web experiences. I recently graduated from Virginia
         Tech, where I worked on system optimization, automation tools, and
         user-interface development.
       </p>
-      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[var(--text-secondary)]">
-        <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /> Washington, DC</span>
-        <span className="inline-flex items-center gap-2"><Globe2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" /> English &amp; Vietnamese</span>
-      </div>
     </div>
   );
 }
@@ -129,40 +124,49 @@ function AboutIntro() {
 function QuickStats() {
   const stats = [
     ["Projects built", "5+"],
-    ["Internships", "2"],
+    ["Internships", "3"],
     ["Degree earned", "B.S."],
   ];
 
   return (
-    <Panel className="h-full p-4 lg:p-5">
+    <div className="@container min-w-0 border border-[var(--border-muted)] bg-[var(--surface)] p-4">
       <Label>Quick stats</Label>
-      <div className="mt-4">
+      <dl className="mt-3 grid grid-cols-2 gap-x-2 gap-y-3 font-mono min-[360px]:grid-cols-3 @[30rem]:grid-cols-[1.1fr_.9fr_1fr]">
         {stats.map(([label, value]) => (
-          <div
-            key={label}
-            className="flex items-center justify-between border-b border-[var(--border-muted)] py-2.5 font-mono uppercase"
-          >
-            <span className="text-xs font-semibold text-[var(--text-soft)]">
+          <div key={label} className="flex min-w-0 flex-col">
+            <dt className="order-2 mt-1 text-xs font-semibold uppercase text-[var(--text-secondary)]">
               {label}
-            </span>
-            <span className="text-base font-bold text-[var(--text-primary)]">
+            </dt>
+            <dd className="order-1 text-xl font-bold text-[var(--text-primary)]">
               {value}
-            </span>
+            </dd>
           </div>
         ))}
-      </div>
-      <div className="mt-5 border-l-2 border-[var(--accent)] pl-3 font-mono uppercase">
-        <p className="text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
-          Currently pursuing
-        </p>
-        <p className="mt-1 text-[13px] font-bold text-[var(--text-primary)]">
-          M.S. Computer Science
-        </p>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          George Mason University
-        </p>
-      </div>
-    </Panel>
+      </dl>
+      <dl className="mt-3 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-x-3 gap-y-2 border-t border-[var(--border-muted)] pt-3 font-mono uppercase @[30rem]:grid-cols-[1.1fr_.9fr_1fr]">
+        <div className="row-span-2 min-w-0 @[30rem]:row-span-1">
+          <dt className="text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
+            Currently pursuing
+          </dt>
+          <dd className="mt-1 text-[13px] font-bold text-[var(--text-primary)]">
+            M.S. Computer Science
+            <span className="mt-1 block text-xs font-normal text-[var(--text-secondary)]">George Mason University</span>
+          </dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" /> Location
+          </dt>
+          <dd className="mt-1 text-[13px] font-bold text-[var(--text-primary)]">Washington, DC</dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.08em] text-[var(--text-secondary)]">
+            <Globe2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" /> Languages
+          </dt>
+          <dd className="mt-1 text-[13px] font-bold text-[var(--text-primary)]">English &amp; Vietnamese</dd>
+        </div>
+      </dl>
+    </div>
   );
 }
 
@@ -298,7 +302,8 @@ export default function About() {
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.55 }}
       >
-        <section className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section className="section-title-grid relative grid gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:items-center lg:gap-10">
+          <CornerMarks />
           <AboutIntro />
           <QuickStats />
         </section>

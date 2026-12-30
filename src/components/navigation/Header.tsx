@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
-import { Maximize2, Shrink } from "lucide-react";
+import { List, Maximize2, MessageCircle, Shrink, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import DialNavigation from "./DialNavigation";
+import "./desktop-header.css";
 import {
   PopupTriggerCorners,
   popupTriggerClassName,
@@ -169,17 +170,105 @@ function PrimaryNavigation({
   );
 }
 
+function SectionSelector({
+  activeSection,
+  onNavigate,
+}: {
+  activeSection: string;
+  onNavigate: (section: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
+  const focusMenuOnOpen = useRef(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    if (focusMenuOnOpen.current) {
+      menuRef.current?.querySelector<HTMLAnchorElement>('a[aria-current="location"]')?.focus();
+    }
+
+    function handlePointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={containerRef} className="desktop-sections">
+      <button
+        ref={triggerRef}
+        type="button"
+        className="desktop-sections-trigger"
+        aria-expanded={open}
+        aria-controls={open ? "desktop-sections-menu" : undefined}
+        aria-label={open ? "Close sections" : "Show sections"}
+        title={open ? "Close sections" : "Show sections"}
+        onClick={(event) => {
+          focusMenuOnOpen.current = event.detail === 0;
+          setOpen((previous) => !previous);
+        }}
+      >
+        <List size={18} aria-hidden="true" />
+      </button>
+      {open && (
+        <nav ref={menuRef} id="desktop-sections-menu" className="desktop-sections-menu" aria-label="All sections">
+          <ul>
+            {navigationLinks.map(({ label, href }, index) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={href.slice(1) === activeSection ? "location" : undefined}
+                  onClick={(event) => {
+                    setOpen(false);
+                    onNavigate(href.slice(1));
+                    if (event.detail === 0) triggerRef.current?.focus();
+                  }}
+                >
+                  <span>{String(index + 1).padStart(2, "0")}</span>{label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  );
+}
+
 function AILauncher({
   open,
   onToggle,
   onViewToggle,
+  activeSection,
+  onNavigate,
 }: {
   open: boolean;
   onToggle: () => void;
   onViewToggle: () => void;
+  activeSection: string;
+  onNavigate: (section: string) => void;
 }) {
   return (
-    <div className="header-actions hidden items-center justify-end gap-2 border-y border-r border-[var(--border-strong)] bg-[var(--header-bg)] px-3 min-[1100px]:col-start-3 min-[1100px]:flex min-[1100px]:border-l">
+    <div className="desktop-header-actions hidden items-center justify-end gap-2 border-y border-r border-[var(--border-strong)] bg-[var(--header-bg)] px-3 min-[1100px]:col-start-3 min-[1100px]:flex min-[1100px]:border-l">
+      <SectionSelector activeSection={activeSection} onNavigate={onNavigate} />
       <ViewToggle onToggle={onViewToggle} />
       <ThemeToggle />
       <button
@@ -191,7 +280,7 @@ function AILauncher({
         className={`${popupTriggerClassName} grid size-10 place-items-center border border-[var(--accent)] bg-[var(--header-bg)] font-mono text-[11px] font-black uppercase tracking-[0.12em] text-[var(--accent)] hover:bg-[var(--surface-raised)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
       >
         <PopupTriggerCorners />
-        {open ? "X" : "AI"}
+        {open ? <X size={18} aria-hidden="true" /> : <MessageCircle size={18} aria-hidden="true" />}
       </button>
     </div>
   );
@@ -265,12 +354,19 @@ export default function Header({
   return (
     <>
       <motion.header
-        className="full-header fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5 min-[1100px]:hidden"
+        className="full-header fixed inset-x-0 top-0 z-50 h-[var(--home-header-height)] bg-transparent px-2 pt-1.5"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55 }}
       >
+        <svg className="desktop-header-bridge" viewBox="0 0 300 110" aria-hidden="true">
+          <path className="desktop-header-bridge-fill" d="M0 0H300V59.5C242 59.5 231 59.5 215 76A100 100 0 0 1 85 76C69 59.5 58 59.5 0 59.5Z" />
+          <path className="desktop-header-bridge-edge" d="M0 59.5C58 59.5 69 59.5 85 76A100 100 0 0 0 215 76C231 59.5 242 59.5 300 59.5" />
+        </svg>
         <div className="desktop-header-inner mx-auto grid h-[calc(var(--home-header-height)-6px)] w-full max-w-[1440px] grid-cols-1 min-[1100px]:max-w-none min-[1100px]:grid-cols-[220px_minmax(0,1fr)_220px]">
+          <Link href="#home" className="desktop-header-wordmark" aria-label="Portfolio, back to home">
+            <span aria-hidden="true" />Portfolio / 2026
+          </Link>
           <div className="h-full min-[1100px]:hidden">
             <PrimaryNavigation activeSection={activeSection} onNavigate={setActiveSection} />
           </div>
@@ -278,11 +374,13 @@ export default function Header({
             open={aiOpen}
             onToggle={onAIToggle}
             onViewToggle={onViewToggle}
+            activeSection={activeSection}
+            onNavigate={setActiveSection}
           />
         </div>
       </motion.header>
-      <div className="hidden min-[1100px]:block">
-        <DialNavigation links={navigationLinks} activeSection={activeSection} onNavigate={setActiveSection} aiOpen={aiOpen} onAIToggle={onAIToggle} onViewToggle={onViewToggle} />
+      <div className="desktop-dial hidden min-[1100px]:block">
+        <DialNavigation links={navigationLinks} activeSection={activeSection} onNavigate={setActiveSection} aiOpen={aiOpen} />
       </div>
       <div className="fixed bottom-[9.5rem] right-6 z-[200] min-[1100px]:hidden">
         <ViewToggle onToggle={onViewToggle} mobile />

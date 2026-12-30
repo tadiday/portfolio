@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, List, MessageCircle, Shrink } from "lucide-react";
-import ThemeToggle from "./ThemeToggle";
 import "./dial.css";
 
 export type DialLink = { label: string; href: string };
@@ -13,8 +11,6 @@ type DialNavigationProps = {
   activeSection: string;
   onNavigate: (section: string) => void;
   aiOpen: boolean;
-  onAIToggle: () => void;
-  onViewToggle: () => void;
 };
 
 const ticks = Array.from({ length: 180 }, (_, index) => {
@@ -36,20 +32,9 @@ function isTextInput(element: Element | null) {
     (element.matches("input, textarea, select") || element.isContentEditable);
 }
 
-export default function DialNavigation({ links, activeSection, onNavigate, aiOpen, onAIToggle, onViewToggle }: DialNavigationProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sectionsOpen, setSectionsOpen] = useState(false);
+export default function DialNavigation({ links, activeSection, onNavigate, aiOpen }: DialNavigationProps) {
   const [editing, setEditing] = useState(false);
   const [progress, setProgress] = useState(0);
-  const navRef = useRef<HTMLElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLUListElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const sectionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const focusSectionsOnOpen = useRef(false);
-  const focusMenuOnOpen = useRef(false);
-  const activeIndex = Math.max(0, links.findIndex((link) => link.href.slice(1) === activeSection));
-  const current = links[activeIndex];
   // Longer labels get more room on both sides of the dial.
   const totalCharacters = links.reduce((total, link) => total + link.label.length, 0);
   const characterAngle = Math.min(3, 180 / Math.max(totalCharacters, 1));
@@ -113,57 +98,17 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
     };
   }, [links]);
 
-  useEffect(() => {
-    if (menuOpen && focusMenuOnOpen.current) {
-      panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    }
-  }, [menuOpen]);
-
-  useEffect(() => {
-    if (sectionsOpen && focusSectionsOnOpen.current) {
-      menuRef.current?.querySelector<HTMLAnchorElement>('a[aria-current="location"]')?.focus();
-    }
-  }, [sectionsOpen]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    function onPointerDown(event: PointerEvent) {
-      if (event.target instanceof Node && !navRef.current?.contains(event.target)) {
-        setSectionsOpen(false);
-        setMenuOpen(false);
-      }
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      if (sectionsOpen) {
-        setSectionsOpen(false);
-        sectionsTriggerRef.current?.focus();
-      } else {
-        setMenuOpen(false);
-        triggerRef.current?.focus();
-      }
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [menuOpen, sectionsOpen]);
-
   function navigate(event: React.MouseEvent<HTMLAnchorElement>, link: DialLink) {
-    setSectionsOpen(false);
-    setMenuOpen(false);
     onNavigate(link.href.slice(1));
     if (event.detail > 0) event.currentTarget.blur();
   }
 
   return (
-    <nav ref={navRef} className={`dial-navigation ${editing || aiOpen ? "dial-navigation-hidden" : ""}`} aria-label="Section navigation" aria-hidden={editing || aiOpen} inert={editing || aiOpen}>
+    <nav className={`dial-navigation ${editing || aiOpen ? "dial-navigation-hidden" : ""}`} aria-label="Section navigation" aria-hidden={editing || aiOpen} inert={editing || aiOpen}>
       <div className="dial-shell">
         <svg className="dial-scale" viewBox="0 0 360 180" aria-hidden="true">
           <g transform={`rotate(${rotation} 180 0)`}>
-            {ticks.map((tick, index) => <line key={index} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} stroke="currentColor" strokeWidth={tick.major ? 2 : 1} strokeOpacity={tick.major ? .85 : .35} />)}
+            {ticks.map((tick, index) => <line key={index} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} stroke="currentColor" strokeWidth={tick.major ? 1.5 : 1} strokeOpacity={tick.major ? .95 : .7} vectorEffect="non-scaling-stroke" />)}
           </g>
           <path className="dial-pointer" d="M 175 174 L 185 174 L 180 162 Z" />
         </svg>
@@ -195,23 +140,7 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
             );
           })}
         </svg>
-        <button ref={triggerRef} type="button" className="dial-menu-trigger" aria-expanded={menuOpen} aria-controls={menuOpen ? "dial-panel" : undefined} aria-label={`Open navigation and utilities, current section: ${current.label}`} onClick={(event) => { focusMenuOnOpen.current = event.detail === 0; if (menuOpen) setSectionsOpen(false); setMenuOpen((open) => !open); }}><ChevronDown aria-hidden="true" /></button>
       </div>
-      {menuOpen && (
-        <div ref={panelRef} id="dial-panel" className="dial-panel">
-          <div className="dial-menu-actions">
-            <button ref={sectionsTriggerRef} type="button" onClick={(event) => { focusSectionsOnOpen.current = event.detail === 0; setSectionsOpen((open) => !open); }} aria-expanded={sectionsOpen} aria-controls={sectionsOpen ? "dial-sections" : undefined} aria-label={sectionsOpen ? "Close sections" : "Show sections"} title={sectionsOpen ? "Close sections" : "Show sections"}><List size={18} aria-hidden="true" /></button>
-            <button type="button" onClick={() => { setSectionsOpen(false); setMenuOpen(false); onViewToggle(); }} aria-label="Switch to compact view" title="Switch to compact view"><Shrink size={18} aria-hidden="true" /></button>
-            <ThemeToggle />
-            <button type="button" onClick={() => { setSectionsOpen(false); setMenuOpen(false); onAIToggle(); }} aria-label="Open Peter AI" title="Open Peter AI" aria-expanded={aiOpen}><MessageCircle size={18} aria-hidden="true" /></button>
-          </div>
-          {sectionsOpen && (
-            <ul ref={menuRef} id="dial-sections" className="dial-menu" aria-label="All sections">
-              {links.map((link, index) => <li key={link.href}><Link href={link.href} onClick={(event) => navigate(event, link)} aria-current={link.href.slice(1) === activeSection ? "location" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{link.label}</Link></li>)}
-            </ul>
-          )}
-        </div>
-      )}
     </nav>
   );
 }

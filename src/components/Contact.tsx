@@ -46,7 +46,7 @@ const inputClassName =
 
 function ContactIntro() {
   return (
-    <div className="relative min-w-0 overflow-hidden px-3 py-5 sm:px-7 sm:py-8">
+    <div className="section-title-grid relative min-w-0 overflow-hidden px-3 py-5 sm:px-7 sm:py-8">
       <CornerMarks />
       <h2 className="hero-name section-title">CONTACT</h2>
       <p className="mt-5 font-mono text-sm font-bold uppercase tracking-[0.14em] text-[var(--home-accent)]">

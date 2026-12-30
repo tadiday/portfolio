@@ -315,7 +315,7 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative z-30 min-h-screen overflow-hidden bg-[var(--background)] px-4 pb-8 pt-6 text-[var(--text)] sm:px-6 lg:px-8">
       <motion.div className="mx-auto w-full max-w-[1440px]" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.55 }}>
-        <div className="relative grid gap-6 px-4 py-7 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:items-center lg:gap-10">
+        <div className="section-title-grid relative grid gap-6 px-4 py-7 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,.75fr)] lg:items-center lg:gap-10">
           <CornerMarks />
           <div className="min-w-0">
             <h2 id="projects-title" className="hero-name section-title">PROJECTS</h2>
