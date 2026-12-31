@@ -13,9 +13,9 @@ type DialNavigationProps = {
   aiOpen: boolean;
 };
 
-const ticks = Array.from({ length: 180 }, (_, index) => {
-  const angle = (index * 2 * Math.PI) / 180;
-  const major = index % 6 === 0;
+const ticks = Array.from({ length: 120 }, (_, index) => {
+  const angle = (index * 2 * Math.PI) / 120;
+  const major = index % 4 === 0;
   const radius = 174;
   const inner = radius - (major ? 14 : 7);
   return {
@@ -108,14 +108,14 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
       <div className="dial-shell">
         <svg className="dial-scale" viewBox="0 0 360 180" aria-hidden="true">
           <g transform={`rotate(${rotation} 180 0)`}>
-            {ticks.map((tick, index) => <line key={index} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} stroke="currentColor" strokeWidth={tick.major ? 1.5 : 1} strokeOpacity={tick.major ? .95 : .7} vectorEffect="non-scaling-stroke" />)}
+            {ticks.map((tick, index) => <line key={index} x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} stroke="currentColor" strokeWidth={tick.major ? 1.5 : 1} strokeOpacity={tick.major ? .95 : .7} strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
           </g>
-          <path className="dial-pointer" d="M 175 174 L 185 174 L 180 162 Z" />
+          <path className="dial-pointer" d="M 169 177 L 191 177 L 180 160 Z" stroke="var(--header-bg)" strokeWidth="3" strokeLinejoin="round" />
         </svg>
         <svg className="dial-labels" viewBox="0 0 360 180" aria-label="Sections">
           <defs>
-            <path id="dial-label-arc" d="M 43 0 A 137 137 0 0 0 317 0" />
-            <path id="dial-number-arc" d="M 23 0 A 157 157 0 0 0 337 0" />
+            <path id="dial-label-arc" d="M 48 0 A 132 132 0 0 0 312 0" />
+            <path id="dial-number-arc" d="M 26 0 A 154 154 0 0 0 334 0" />
           </defs>
           {links.map((link, index) => {
             const rawAngle = angles[index] - rotation;

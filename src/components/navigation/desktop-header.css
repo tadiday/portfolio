@@ -124,7 +124,7 @@
   .desktop-header-inner::before { left: calc(50% - 178px); }
   .desktop-header-inner::after { right: calc(50% - 178px); }
 
-  /* The header supplies the dial's background and curved lower edge. */
+  /* The dock supplies the dial's background and continuous curved edge. */
   .desktop-dial .dial-shell {
     border: 0;
     background: transparent;
@@ -138,9 +138,13 @@
   @media (min-width: 1100px) {
     .full-header.full-header {
       --desktop-header-edge: color-mix(in srgb, var(--border-strong) 70%, var(--header-text) 30%);
+      width: min(1440px, calc(100% - 64px)) !important;
+      margin-inline: auto !important;
       height: 60px !important;
       padding: 0 20px !important;
-      border-bottom: 1px solid var(--desktop-header-edge) !important;
+      border: 1px solid var(--desktop-header-edge) !important;
+      border-top: 0 !important;
+      border-radius: 0 0 10px 10px;
       background: var(--header-bg) !important;
     }
 
