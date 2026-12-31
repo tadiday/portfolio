@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import {
@@ -27,7 +27,7 @@ import {
   projects as projectData,
   type ProjectIcon,
 } from "@/data/projects";
-import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 
 const projectHeaderLinkClassName =
   "inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]";
@@ -59,18 +59,14 @@ function ProjectModal({
   onClose: () => void;
 }) {
   const projectNumber = projects.findIndex((item) => item.title === project.title) + 1;
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const previousFocus = document.activeElement;
-    closeButtonRef.current?.focus();
-    return () => {
-      if (previousFocus instanceof HTMLElement) previousFocus.focus();
-    };
-  }, []);
+  useDialogFocus(dialogRef, closeButtonRef, onClose);
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       className="fixed inset-0 z-[100] grid place-items-center bg-black/85 p-3 backdrop-blur-sm sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -161,7 +157,7 @@ function ProjectModal({
             </div>
           </div>
           <div className="min-w-0 self-start bg-[var(--surface)] p-3 sm:p-4">
-            <div className="mb-3 flex items-center justify-between font-mono text-[8px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
               <span>{project.preview ? "Recorded preview / MP4" : "Project preview"}</span>
               <span className="flex items-center gap-2">
                 <span
@@ -202,11 +198,11 @@ function ProjectModal({
             </div>
             <div className="grid gap-px border-x border-b border-[var(--border-strong)] bg-[var(--border-muted)] font-mono uppercase sm:grid-cols-[.7fr_1.1fr_1.3fr]">
               <div className="bg-[var(--background)] p-4">
-                <p className="text-[8px] text-[var(--text-muted)]">Date</p>
+              <p className="text-[10px] text-[var(--text-muted)]">Date</p>
                 <p className="mt-1 text-[11px] font-bold">{project.date}</p>
               </div>
               <div className="bg-[var(--background)] p-4">
-                <p className="text-[8px] text-[var(--text-muted)]">Role</p>
+              <p className="text-[10px] text-[var(--text-muted)]">Role</p>
                 <p className="mt-1 text-[11px] font-bold">{project.role}</p>
               </div>
               <div className="flex items-center gap-2 bg-[var(--background)] p-3 sm:justify-end">
@@ -282,7 +278,7 @@ function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: 
               <source src={project.preview} type="video/mp4" />
             </video>
           ) : project.poster && !posterFailed ? (
-            <Image src={project.poster} alt={`${project.title} ${project.posterKind === "illustration" ? "concept illustration" : "project preview"}`} fill unoptimized sizes="(min-width: 1024px) 55vw, 90vw" onError={() => setPosterFailed(true)} className={project.posterKind === "illustration" ? "object-cover" : "object-contain"} />
+            <Image src={project.poster} alt={project.posterAlt} fill unoptimized sizes="(min-width: 1024px) 55vw, 90vw" onError={() => setPosterFailed(true)} className={project.posterKind === "illustration" ? "object-cover" : "object-contain"} />
           ) : (
             <div className="grid justify-items-center gap-3 px-6 text-center text-[var(--text-secondary)]">
               <project.Icon className="h-12 w-12 text-[var(--home-accent)]" strokeWidth={1.2} aria-hidden="true" />
@@ -313,7 +309,6 @@ function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: 
 
 export default function Projects() {
   const [selected, setSelected] = useState<ProjectItem | null>(null);
-  useEscapeKey(Boolean(selected), () => setSelected(null));
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative z-30 min-h-screen overflow-hidden bg-[var(--background)] px-4 pb-8 pt-6 text-[var(--text)] sm:px-6 lg:px-8">

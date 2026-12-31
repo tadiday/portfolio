@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import "./dial.css";
 
@@ -35,6 +35,7 @@ function isTextInput(element: Element | null) {
 export default function DialNavigation({ links, activeSection, onNavigate, aiOpen }: DialNavigationProps) {
   const [editing, setEditing] = useState(false);
   const [progress, setProgress] = useState(0);
+  const navRef = useRef<HTMLElement>(null);
   // Longer labels get more room on both sides of the dial.
   const totalCharacters = links.reduce((total, link) => total + link.label.length, 0);
   const characterAngle = Math.min(3, 180 / Math.max(totalCharacters, 1));
@@ -98,13 +99,22 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
     };
   }, [links]);
 
+  useEffect(() => {
+    const nav = navRef.current;
+    const focused = document.activeElement;
+    if (!nav || editing || aiOpen || !focused || !nav.contains(focused)) return;
+    if (focused.getAttribute("aria-hidden") === "true") {
+      nav.querySelector<SVGElement>('a:not([tabindex="-1"])')?.focus();
+    }
+  }, [progress, editing, aiOpen]);
+
   function navigate(event: React.MouseEvent<HTMLAnchorElement>, link: DialLink) {
     onNavigate(link.href.slice(1));
     if (event.detail > 0) event.currentTarget.blur();
   }
 
   return (
-    <nav className={`dial-navigation ${editing || aiOpen ? "dial-navigation-hidden" : ""}`} aria-label="Section navigation" aria-hidden={editing || aiOpen} inert={editing || aiOpen}>
+    <nav ref={navRef} className={`dial-navigation ${editing || aiOpen ? "dial-navigation-hidden" : ""}`} aria-label="Section navigation" aria-hidden={editing || aiOpen} inert={editing || aiOpen}>
       <div className="dial-shell">
         <svg className="dial-scale" viewBox="0 0 360 180" aria-hidden="true">
           <g transform={`rotate(${rotation} 180 0)`}>
@@ -120,7 +130,8 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
           {links.map((link, index) => {
             const rawAngle = angles[index] - rotation;
             const angle = ((rawAngle + 180) % 360 + 360) % 360 - 180;
-            const outsideVisibleHalf = Math.abs(angle) >= 85;
+            const opacity = Math.max(0, Math.min(1, (85 - Math.abs(angle)) / 30));
+            const sufficientlyVisible = opacity >= 0.95;
             return (
               <Link
                 key={link.href}
@@ -128,11 +139,12 @@ export default function DialNavigation({ links, activeSection, onNavigate, aiOpe
                 onClick={(event) => navigate(event, link)}
                 className="dial-section"
                 aria-label={`Go to ${link.label}`}
-                aria-hidden={outsideVisibleHalf || undefined}
-                tabIndex={outsideVisibleHalf ? -1 : undefined}
+                aria-hidden={!sufficientlyVisible || undefined}
+                tabIndex={sufficientlyVisible ? undefined : -1}
+                style={sufficientlyVisible ? undefined : { pointerEvents: "none" }}
                 aria-current={link.href.slice(1) === activeSection ? "location" : undefined}
               >
-                <g transform={`rotate(${-angle} 180 0)`} opacity={Math.max(0, Math.min(1, (85 - Math.abs(angle)) / 30))}>
+                <g transform={`rotate(${-angle} 180 0)`} opacity={opacity}>
                   <text className="dial-section-name"><textPath href="#dial-label-arc" startOffset="50%" textAnchor="middle">{link.label}</textPath></text>
                   <text className="dial-section-number"><textPath href="#dial-number-arc" startOffset="50%" textAnchor="middle">{String(index + 1).padStart(2, "0")}</textPath></text>
                 </g>

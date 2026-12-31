@@ -6,7 +6,7 @@ import {
   CornerMarks,
   DashboardButton,
 } from "@/components/ui/DashboardPrimitives";
-import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import type { ChatMessage as Message } from "@/lib/ai/types";
 import ChatMessage from "./ChatMessage";
 import SuggestedQuestions from "./SuggestedQuestions";
@@ -45,12 +45,13 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  useDialogFocus(dialogRef, inputRef, onClose);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
-
-  useEscapeKey(true, onClose);
 
   async function sendMessage(text = input) {
     const content = text.trim();
@@ -116,6 +117,8 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
 
   return (
     <section
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Peter's AI assistant"
@@ -173,8 +176,10 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
           </div>
 
           <form onSubmit={handleSubmit} className="p-4 pt-0 sm:p-8 sm:pt-0">
-            <div className="flex min-h-14 border border-[var(--border)] bg-[var(--background)] focus-within:border-[var(--border-strong)]">
+            <div className="flex min-h-14 border border-[var(--input-border)] bg-[var(--background)] focus-within:border-[var(--accent)]">
               <textarea
+                ref={inputRef}
+                aria-label="Message Peter’s AI assistant."
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleInputKeyDown}

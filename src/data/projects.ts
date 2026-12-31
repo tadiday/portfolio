@@ -20,6 +20,7 @@ export type ProjectItem = {
   website: string;
   preview: string;
   poster: string;
+  posterAlt: string;
   posterKind?: "illustration" | "screenshot";
   icon: ProjectIcon;
 };
@@ -46,6 +47,7 @@ export const projects: readonly ProjectItem[] = [
     website: "",
     preview: "",
     poster: "/assets/projects/odd-one-illustration.webp",
+    posterAlt: "Three colorful characters beneath a question mark in a futuristic arena.",
     posterKind: "illustration",
     icon: "folder",
   },
@@ -71,6 +73,7 @@ export const projects: readonly ProjectItem[] = [
     website: "https://peter-cao.com",
     preview: "/assets/gif/webport.mp4",
     poster: "/assets/projects/webport.webp",
+    posterAlt: "A previous portfolio design featuring a project list over a photograph of trees.",
     icon: "globe",
   },
   {
@@ -95,6 +98,7 @@ export const projects: readonly ProjectItem[] = [
     website: "",
     preview: "/assets/gif/traffic.mp4",
     poster: "/assets/projects/traffic.webp",
+    posterAlt: "Traffic visualizer showing a network of intersections and simulation controls.",
     icon: "gauge",
   },
 ];

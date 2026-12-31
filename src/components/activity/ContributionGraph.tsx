@@ -13,19 +13,25 @@ export default function ContributionGraph({
 }) {
   const months = getMonthLabels(weeks);
   const columns = `repeat(${weeks.length}, minmax(10px, 1fr))`;
+  const hasAdjacentMonths = months.some((month, index) =>
+    index > 0 && month.weekIndex - months[index - 1].weekIndex < 2,
+  );
 
   return (
     <div className="overflow-x-auto pb-1">
       <div className="min-w-[685px] w-full">
         <div
-          className="mb-2 grid h-3 gap-[3px] font-mono text-[8px] uppercase text-[var(--text-muted)]"
+          className={`mb-2 grid gap-x-[3px] font-mono text-[10px] uppercase text-[var(--text-muted)] ${hasAdjacentMonths ? "h-6 grid-rows-2" : "h-3"}`}
           style={{ gridTemplateColumns: columns }}
         >
-          {months.map(({ label, weekIndex }) => (
+          {months.map(({ label, weekIndex }, index) => (
             <span
               key={`${label}-${weekIndex}`}
               className="whitespace-nowrap"
-              style={{ gridColumnStart: weekIndex + 1 }}
+              style={{
+                gridColumnStart: weekIndex + 1,
+                ...(hasAdjacentMonths && { gridRowStart: index > 0 && weekIndex - months[index - 1].weekIndex < 2 ? 2 : 1 }),
+              }}
             >
               {label}
             </span>

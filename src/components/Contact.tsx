@@ -45,7 +45,7 @@ const formLabelClassName =
   "grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]";
 
 const inputClassName =
-  "focus-ring w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 font-mono text-sm font-normal text-[var(--text)] transition-colors placeholder:text-[var(--input-placeholder)] focus:border-[var(--accent)]";
+  "focus-ring w-full border border-[var(--input-border)] bg-[var(--background)] px-3 py-3 font-mono text-sm font-normal text-[var(--text)] transition-colors placeholder:text-[var(--input-placeholder)] focus:border-[var(--accent)]";
 
 function ContactIntro() {
   return (

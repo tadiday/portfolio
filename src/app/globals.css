@@ -26,6 +26,7 @@
   --hover-surface: rgba(255, 255, 255, 0.05);
   --hover-surface-subtle: rgba(255, 255, 255, 0.025);
   --input-placeholder: #a7acb1;
+  --input-border: #777e86;
   --accent-glow: rgba(93, 167, 255, 0.4);
   --success-glow: rgba(53, 208, 127, 0.5);
   --panel-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
@@ -301,6 +302,7 @@ html.lenis body {
   --hover-surface: #efe0cf;
   --hover-surface-subtle: #efe0cf;
   --input-placeholder: #705043;
+  --input-border: #916545;
   --accent-glow: rgba(140, 76, 29, 0.2);
   --success-glow: rgba(32, 108, 66, 0.25);
   --panel-shadow: 8px 8px 0 rgba(140, 76, 29, 0.2);
@@ -331,6 +333,7 @@ html.lenis body {
   --hover-surface: #513124;
   --hover-surface-subtle: #44291e;
   --input-placeholder: #d9bba3;
+  --input-border: #c59a77;
   --accent-glow: rgba(255, 191, 120, 0.25);
   --panel-shadow: 8px 8px 0 rgba(0, 0, 0, 0.25);
   --button-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
