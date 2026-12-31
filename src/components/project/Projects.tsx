@@ -29,6 +29,9 @@ import {
 } from "@/data/projects";
 import { useEscapeKey } from "@/hooks/useEscapeKey";
 
+const projectHeaderLinkClassName =
+  "inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]";
+
 const projectIcons = {
   folder: FolderGit2,
   globe: Globe2,
@@ -171,7 +174,7 @@ function ProjectModal({
                 {project.preview ? "Available" : "Pending"}
               </span>
             </div>
-            <div className="relative grid aspect-video w-full place-items-center overflow-hidden border border-[var(--border-strong)] bg-[#0b0d0f]">
+            <div className="relative grid aspect-video w-full place-items-center overflow-hidden border border-[var(--border-strong)] bg-[var(--surface-raised)]">
               {project.preview ? (
                 <video
                   muted
@@ -300,8 +303,8 @@ function ProjectCard({ project, index, onOpen }: { project: ProjectItem; index: 
           {project.tech.map((tech) => <DashboardTag key={tech} className="text-[var(--text-secondary)]">{tech}</DashboardTag>)}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={onOpen} aria-label={`View details for ${project.title}`} className="inline-flex min-h-11 items-center gap-3 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 font-mono text-xs font-bold uppercase text-[var(--background)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
-          {project.preview && <button type="button" onClick={() => setShowVideo((value) => !value)} aria-label={`${showVideo ? "Stop" : "Play"} ${project.title} preview`} aria-pressed={showVideo} className="inline-flex min-h-11 items-center gap-2 border border-[var(--border-strong)] px-4 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"><Play className="h-4 w-4" aria-hidden="true" />{showVideo ? "Close preview" : "Play preview"}</button>}
+          <button type="button" onClick={onOpen} aria-label={`View details for ${project.title}`} className="inline-flex min-h-11 items-center gap-3 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 font-mono text-xs font-bold uppercase text-[var(--background)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] focus-ring">View details <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+          {project.preview && <button type="button" onClick={() => setShowVideo((value) => !value)} aria-label={`${showVideo ? "Stop" : "Play"} ${project.title} preview`} aria-pressed={showVideo} className="inline-flex min-h-11 items-center gap-2 border border-[var(--border-strong)] px-4 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-ring"><Play className="h-4 w-4" aria-hidden="true" />{showVideo ? "Close preview" : "Play preview"}</button>}
         </div>
       </div>
     </article>
@@ -337,8 +340,8 @@ export default function Projects() {
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-muted)] pt-4">
-              <a href="https://github.com/tadiday" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"><Github className="h-4 w-4" aria-hidden="true" /> GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
-              <a href="/assets/documents/resume.pdf" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 border border-[var(--border-strong)] px-3 font-mono text-xs font-bold uppercase text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"><FileText className="h-4 w-4" aria-hidden="true" /> Resume</a>
+              <a href="https://github.com/tadiday" target="_blank" rel="noreferrer" className={projectHeaderLinkClassName}><Github className="h-4 w-4" aria-hidden="true" /> GitHub <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+              <a href="/assets/documents/resume.pdf" target="_blank" rel="noreferrer" className={projectHeaderLinkClassName}><FileText className="h-4 w-4" aria-hidden="true" /> Resume</a>
             </div>
           </div>
         </div>

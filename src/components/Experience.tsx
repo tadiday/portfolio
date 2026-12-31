@@ -118,7 +118,7 @@ function ExperienceDetails({
     >
       <div className="overflow-hidden">
         <div className="border-t border-[var(--border-muted)] pt-5">
-          <DashboardLabel className="mb-3 text-[10px] font-bold">
+          <DashboardLabel as="h4" className="mb-3 text-[10px] font-bold">
             Contributions
           </DashboardLabel>
           <ul className="space-y-2">
@@ -174,13 +174,13 @@ function ExperienceCard({
       <span
         className={`absolute -left-[53px] top-[43px] z-10 hidden h-3 w-3 -translate-y-1/2 lg:block ${
           experience.end === "Present" && !upcoming
-            ? "bg-[#35d07f] shadow-[0_0_10px_rgba(53,208,127,.45)]"
-            : "bg-[var(--home-accent)] shadow-[0_0_10px_rgba(93,167,255,.35)]"
+            ? "bg-[var(--success)] shadow-[0_0_10px_var(--success-glow)]"
+            : "bg-[var(--home-accent)] shadow-[0_0_10px_var(--accent-glow)]"
         }`}
         aria-hidden="true"
       />
       <span
-        className="absolute -left-[41px] top-[43px] hidden h-px w-[41px] -translate-y-1/2 bg-[#4b5055] lg:block"
+        className="absolute -left-[41px] top-[43px] hidden h-px w-[41px] -translate-y-1/2 bg-[var(--border-strong)] lg:block"
         aria-hidden="true"
       />
 
@@ -199,7 +199,7 @@ function ExperienceCard({
                 href={experience.link}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-[var(--home-accent)] hover:text-[var(--text-primary)]"
+                className="focus-ring inline-flex items-center gap-2 text-[var(--home-accent)] hover:text-[var(--text-primary)]"
               >
                 {experience.company}
                 <ExternalLink className="h-3 w-3" />
@@ -212,7 +212,7 @@ function ExperienceCard({
           </div>
 
           <div className="flex items-center justify-between gap-4 border-[var(--border-muted)] font-mono uppercase lg:border-l lg:pl-5">
-            <span className="inline-block border border-[#4b5055] px-3 py-2 text-[10px] font-bold text-[var(--text-primary)]">
+            <span className="inline-block border border-[var(--border)] px-3 py-2 text-[10px] font-bold text-[var(--text-primary)]">
               {categoryLabel}
             </span>
             <button
@@ -221,7 +221,7 @@ function ExperienceCard({
               aria-expanded={open}
               aria-controls={detailsId}
               aria-label={`${open ? "Hide" : "Show"} details for ${experience.title}`}
-              className="grid h-9 w-9 shrink-0 place-items-center border border-[#4b5055] text-[var(--home-accent)] hover:border-[var(--home-accent)]"
+              className="focus-ring grid h-9 w-9 shrink-0 place-items-center border border-[var(--border)] text-[var(--home-accent)] hover:border-[var(--home-accent)]"
             >
               <ChevronDown
                 className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
@@ -285,7 +285,7 @@ export default function Experience() {
 
         <div className="relative mt-3 lg:pl-20">
           <div
-            className="absolute bottom-[43px] left-8 top-[18px] hidden w-px bg-[#4b5055] lg:block"
+            className="absolute bottom-[43px] left-8 top-[18px] hidden w-px bg-[var(--border-strong)] lg:block"
             aria-hidden="true"
           />
           <div className="space-y-12">
@@ -306,7 +306,7 @@ export default function Experience() {
                     {group.year}
                   </h3>
                   <span
-                    className="h-px flex-1 bg-gradient-to-r from-[#4b5055] to-transparent"
+                    className="h-px flex-1 bg-gradient-to-r from-[var(--border-strong)] to-transparent"
                     aria-hidden="true"
                   />
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--text-muted)]">

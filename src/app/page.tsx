@@ -43,7 +43,7 @@ function RisingBlock({
 
   return (
     <motion.span
-      className="relative block w-full border-t border-[#34383d]"
+      className="relative block w-full border-t border-[var(--border)]"
       style={{ height: block.height, y, backgroundColor: "var(--section-bg)" }}
     >
       <span className="math-transition-scale" aria-hidden="true" />
@@ -53,10 +53,10 @@ function RisingBlock({
       </span>
       {index === 2 && marker && (
         <div className="absolute left-1/2 top-4 flex h-8 w-[230px] -translate-x-1/2 items-center justify-center font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--home-accent)]">
-          <span className="absolute left-0 top-0 h-2 w-2 border-l border-t border-[#565b61]" />
-          <span className="absolute right-0 top-0 h-2 w-2 border-r border-t border-[#565b61]" />
-          <span className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-[#565b61]" />
-          <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-[#565b61]" />
+          <span className="absolute left-0 top-0 h-2 w-2 border-l border-t border-[var(--border-strong)]" />
+          <span className="absolute right-0 top-0 h-2 w-2 border-r border-t border-[var(--border-strong)]" />
+          <span className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-[var(--border-strong)]" />
+          <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-[var(--border-strong)]" />
           <span>
             {"// "}
             {marker.number} — {marker.label}

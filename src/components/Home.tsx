@@ -97,11 +97,11 @@ function HeroDivider() {
 }
 
 function HeroActions() {
-  const buttonBase = "group relative flex h-[46px] w-full items-center justify-between border border-[var(--border)] px-[26px] font-mono text-xs uppercase tracking-[0.06em] shadow-[var(--button-shadow)] transition duration-150 hover:-translate-y-0.5 hover:border-[var(--home-accent)] sm:h-[54px] sm:w-[clamp(200px,17vw,250px)]";
+  const buttonBase = "focus-ring group relative flex h-[46px] w-full items-center justify-between border border-[var(--border)] px-[26px] font-mono text-xs uppercase tracking-[0.06em] shadow-[var(--button-shadow)] transition duration-150 hover:-translate-y-0.5 hover:border-[var(--home-accent)] sm:h-[54px] sm:w-[clamp(200px,17vw,250px)]";
 
   return (
     <motion.div className="mt-[clamp(22px,3.4vh,38px)] flex w-[min(280px,90vw)] flex-col gap-3 sm:w-auto sm:flex-row sm:gap-7" {...reveal} transition={{ delay: 0.8, duration: 0.5 }}>
-      <a className={`${buttonBase} bg-[var(--home-text)] text-[var(--home-bg)] hover:bg-[var(--accent-fill)] hover:text-[var(--home-text)]`} href="#projects">
+      <a className={`${buttonBase} bg-[var(--home-text)] text-[var(--home-bg)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)]`} href="#projects">
         <ButtonCornerMarks />View my work <ArrowRight className="w-[17px]" aria-hidden="true" />
       </a>
       <a className={`${buttonBase} bg-[var(--surface)] text-[var(--home-text)] hover:bg-[var(--home-text)] hover:text-[var(--home-bg)]`} href="/assets/documents/resume.pdf" download>

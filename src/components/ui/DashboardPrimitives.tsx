@@ -81,7 +81,7 @@ export function DashboardButton({
   return (
     <button
       type={type}
-      className={`border border-[var(--border)] font-mono uppercase transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={`focus-ring border border-[var(--border)] font-mono uppercase transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     />
   );
@@ -122,7 +122,7 @@ export function DashboardFilterButton({
     <button
       type={type}
       aria-pressed={active}
-      className={`flex w-full items-center justify-between px-3 py-2 font-mono text-[10px] font-bold uppercase transition-colors ${
+      className={`focus-ring flex w-full items-center justify-between px-3 py-2 font-mono text-[10px] font-bold uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
         active
           ? "bg-[var(--accent-fill)] text-[var(--on-accent-fill)]"
           : "text-[var(--text-secondary)] hover:bg-[var(--hover-surface)]"
@@ -137,18 +137,20 @@ export function DashboardFilterButton({
 
 type DashboardLabelProps = ClassNameProps & {
   children: ReactNode;
+  as?: "h2" | "h3" | "h4" | "h5" | "h6";
 };
 
 export function DashboardLabel({
   children,
   className = "",
+  as: Heading = "h3",
 }: DashboardLabelProps) {
   return (
-    <h3
+    <Heading
       className={`font-mono uppercase tracking-[0.08em] text-[var(--home-accent)] ${className}`}
     >
       {"// "}
       {children}
-    </h3>
+    </Heading>
   );
 }

@@ -26,7 +26,7 @@ export default function SuggestedQuestions({
           type="button"
           disabled={disabled}
           onClick={() => onSelect(question)}
-          className="group flex items-center gap-3 border border-[var(--border)] px-3 py-2.5 text-left font-mono text-xs leading-5 text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] disabled:opacity-40"
+          className="focus-ring group flex items-center gap-3 border border-[var(--border)] px-3 py-2.5 text-left font-mono text-xs leading-5 text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)] disabled:opacity-50"
         >
           <span className="text-[var(--accent)]">↗</span>
           <span>{question}</span>

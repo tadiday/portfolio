@@ -181,13 +181,13 @@ export default function AIChatPanel({ onClose }: AIChatPanelProps) {
                 maxLength={1000}
                 rows={1}
                 placeholder="Ask me anything..."
-                className="max-h-28 min-h-14 min-w-0 flex-1 resize-none bg-transparent px-4 py-[18px] font-mono text-sm leading-5 outline-none placeholder:text-[var(--input-placeholder)]"
+                className="focus-ring max-h-28 min-h-14 min-w-0 flex-1 resize-none bg-transparent px-4 py-[18px] font-mono text-sm leading-5 placeholder:text-[var(--input-placeholder)]"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Send message"
-                className="relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-not-allowed disabled:opacity-40 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
+                className="focus-ring relative grid w-14 shrink-0 place-items-center border-l border-[var(--border)] bg-[var(--text)] text-[var(--background)] transition-colors hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-not-allowed disabled:opacity-50 before:absolute before:left-1 before:top-1 before:size-2 before:border-l before:border-t before:border-current after:absolute after:bottom-1 after:right-1 after:size-2 after:border-b after:border-r after:border-current"
               >
                 <ArrowRight size={21} strokeWidth={1.6} />
               </button>

@@ -62,7 +62,7 @@ function ViewToggle({
   );
 }
 
-function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: HeaderProps) {
+function CompactHeader({ aiOpen, onAIToggle, onViewToggle }: Omit<HeaderProps, "compact">) {
   return (
     <header className="compact-header">
       <div className="compact-header-inner">
@@ -136,16 +136,16 @@ function PrimaryNavigation({
                 aria-label={label}
                 onClick={() => onNavigate(sectionId)}
                 aria-current={isActive ? "page" : undefined}
-                className={`group relative flex h-full flex-col justify-center border-l border-[var(--border-strong)] px-1 font-mono uppercase transition-colors duration-150 min-[420px]:px-2 min-[1100px]:px-4 ${
+                className={`group relative flex h-full flex-col justify-center border-l border-[var(--border-strong)] px-1 font-mono uppercase transition-colors duration-150 min-[420px]:px-2 ${
                   isActive
                     ? "bg-[var(--accent-fill)] text-[var(--on-accent-fill)]"
                     : "bg-[var(--header-bg)] text-[var(--header-text)] hover:z-10 hover:bg-[var(--surface-raised)] hover:text-[var(--accent)] hover:shadow-[inset_0_0_0_1px_var(--accent)]"
                 }`}
               >
-                <span className="mb-0.5 text-[7px] font-semibold leading-none tracking-[0.12em] opacity-70 min-[1100px]:mb-1 min-[1100px]:text-[10px]">
+                <span className="mb-0.5 text-[7px] font-semibold leading-none tracking-[0.12em] opacity-70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="truncate text-[8px] font-medium leading-none min-[420px]:text-[9px] sm:text-xs min-[1100px]:text-sm">
+                <span className="truncate text-[8px] font-medium leading-none min-[420px]:text-[9px] sm:text-xs">
                   {label === "Experience" ? (
                     <>
                       <span className="sm:hidden">Exp.</span>
@@ -345,7 +345,6 @@ export default function Header({
       <CompactHeader
         aiOpen={aiOpen}
         onAIToggle={onAIToggle}
-        compact={compact}
         onViewToggle={onViewToggle}
       />
     );

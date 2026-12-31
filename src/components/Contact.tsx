@@ -41,8 +41,11 @@ const contactLinks = [
   },
 ] as const;
 
+const formLabelClassName =
+  "grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]";
+
 const inputClassName =
-  "w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 font-mono text-sm font-normal text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]";
+  "focus-ring w-full border border-[var(--border)] bg-[var(--background)] px-3 py-3 font-mono text-sm font-normal text-[var(--text)] transition-colors placeholder:text-[var(--input-placeholder)] focus:border-[var(--accent)]";
 
 function ContactIntro() {
   return (
@@ -73,9 +76,9 @@ function ContactDirectory() {
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noreferrer" : undefined}
-            className="group grid grid-cols-[36px_70px_minmax(0,1fr)_20px] items-center gap-3 border-t border-[var(--border-muted)] py-2.5 first:border-t-0"
+            className="focus-ring group grid grid-cols-[36px_70px_minmax(0,1fr)_20px] items-center gap-3 border-t border-[var(--border-muted)] py-2.5 first:border-t-0"
           >
-            <span className="grid h-8 w-8 place-items-center border border-[#4b5055] text-[var(--home-accent)] group-hover:border-[var(--home-accent)]">
+            <span className="grid h-8 w-8 place-items-center border border-[var(--border)] text-[var(--home-accent)] group-hover:border-[var(--home-accent)]">
               <Icon className="h-4 w-4" strokeWidth={1.5} />
             </span>
             <span className="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">
@@ -88,7 +91,7 @@ function ContactDirectory() {
           </a>
         ))}
         <div className="grid grid-cols-[36px_70px_minmax(0,1fr)] items-center gap-3 border-t border-[var(--border-muted)] py-2.5">
-          <span className="grid h-8 w-8 place-items-center border border-[#4b5055] text-[var(--home-accent)]">
+          <span className="grid h-8 w-8 place-items-center border border-[var(--border)] text-[var(--home-accent)]">
             <MapPin className="h-4 w-4" strokeWidth={1.5} />
           </span>
           <span className="font-mono text-xs font-bold uppercase text-[var(--text-primary)]">
@@ -149,7 +152,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </DashboardLabel>
       )}
       <form onSubmit={submitForm} className="grid gap-5">
-        <label className="grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]">
+        <label className={formLabelClassName}>
           Name
           <input
             name="name"
@@ -159,7 +162,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             className={inputClassName}
           />
         </label>
-        <label className="grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]">
+        <label className={formLabelClassName}>
           Email
           <input
             name="email"
@@ -170,7 +173,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             className={inputClassName}
           />
         </label>
-        <label className="grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]">
+        <label className={formLabelClassName}>
           Subject
           <select
             name="subject"
@@ -187,7 +190,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             <option>General inquiry</option>
           </select>
         </label>
-        <label className="grid gap-2 font-mono text-xs font-bold uppercase text-[var(--text-secondary)]">
+        <label className={formLabelClassName}>
           Message
           <textarea
             name="message"
@@ -201,7 +204,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <button
             type="submit"
             disabled={sending}
-            className="inline-flex min-w-[175px] items-center justify-between gap-6 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 font-mono text-xs font-bold uppercase text-[var(--on-accent)] transition-colors hover:border-[var(--home-accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-wait disabled:opacity-60"
+            className="focus-ring inline-flex min-w-[175px] items-center justify-between gap-6 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-3 font-mono text-xs font-bold uppercase text-[var(--on-accent)] transition-colors hover:border-[var(--home-accent)] hover:bg-[var(--accent-fill)] hover:text-[var(--on-accent-fill)] disabled:cursor-wait disabled:opacity-50"
           >
             {sending ? "Transmitting..." : "Send message"}
             <ArrowRight className="h-4 w-4" />
@@ -250,7 +253,7 @@ export default function Contact() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-3 text-[var(--text-primary)] hover:text-[var(--home-accent)]"
+            className="focus-ring inline-flex items-center gap-3 text-[var(--text-primary)] hover:text-[var(--home-accent)]"
           >
             Back to top <ArrowUp className="h-3.5 w-3.5" />
           </button>

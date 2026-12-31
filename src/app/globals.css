@@ -6,6 +6,7 @@
   --foreground: #f2f2f0;
   --surface: #090a0b;
   --surface-raised: #0f1113;
+  --surface-elevated: var(--surface-raised);
   --border: #3d4146;
   --border-strong: #565b61;
   --border-muted: rgba(255, 255, 255, 0.1);
@@ -38,12 +39,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
     "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -228,7 +236,8 @@ html.lenis body {
   position: absolute;
   width: 26px;
   height: 26px;
-  border-color: rgba(242, 242, 240, 0.8);
+  color: color-mix(in srgb, var(--home-text) 80%, transparent);
+  border-color: currentColor;
 }
 
 .hero-bracket-top-left {
@@ -332,29 +341,9 @@ html.lenis body {
   --home-accent: var(--accent);
 }
 
-/* Preserve the light palette for the few intentional dark-theme utility colors. */
-:root[data-theme="light"]
-  :is(
-    [class~="border-[#34383d]"],
-    [class~="border-[#3d5368]"],
-    [class~="border-[#44494e]"],
-    [class~="border-[#4b5055]"],
-    [class~="border-[#565b61]"],
-    [class~="border-[#777b80]"]
-  ) {
-  border-color: var(--border) !important;
-}
-
 :root[data-theme="light"] [class~="bg-black/75"],
 :root[data-theme="light"] [class~="bg-black/85"] {
   background-color: var(--overlay) !important;
-}
-
-:root[data-theme="light"] [class~="bg-[#0b0d0f]"] {
-  background-color: var(--surface-raised) !important;
-}
-:root[data-theme="light"] [class~="from-[#4b5055]"] {
-  --tw-gradient-from: var(--border) var(--tw-gradient-from-position) !important;
 }
 
 :root[data-theme="light"] .hero-name {

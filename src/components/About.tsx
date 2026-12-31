@@ -65,27 +65,14 @@ function Panel({
   );
 }
 
-function Label({
-  children,
-  className = "",
-}: React.ComponentProps<typeof DashboardLabel>) {
-  return (
-    <DashboardLabel className={`text-xs font-semibold ${className}`}>
-      {children}
-    </DashboardLabel>
-  );
-}
-
 function TabButton({
   active,
   children,
   onClick,
-  className = "",
 }: {
   active: boolean;
   children: ReactNode;
   onClick: () => void;
-  className?: string;
 }) {
   return (
     <DashboardButton
@@ -94,7 +81,7 @@ function TabButton({
         active
           ? "border-[var(--accent)] bg-[var(--accent-fill)] text-[var(--on-accent-fill)] hover:text-[var(--on-accent-fill)]"
           : "text-[var(--text-secondary)]"
-      } ${className}`}
+      }`}
       onClick={onClick}
     >
       {children}
@@ -130,7 +117,7 @@ function QuickStats() {
 
   return (
     <div className="@container min-w-0 border border-[var(--border-muted)] bg-[var(--surface)] p-4">
-      <Label>Quick stats</Label>
+      <DashboardLabel className="text-xs font-semibold">Quick stats</DashboardLabel>
       <dl className="mt-3 grid grid-cols-2 gap-x-2 gap-y-3 font-mono min-[360px]:grid-cols-3 @[30rem]:grid-cols-[1.1fr_.9fr_1fr]">
         {stats.map(([label, value]) => (
           <div key={label} className="flex min-w-0 flex-col">

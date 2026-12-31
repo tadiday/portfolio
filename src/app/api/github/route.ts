@@ -33,6 +33,7 @@ type GitHubResponse = {
   };
   errors?: { message: string }[];
 };
+const githubUsername = "tadiday";
 const query = `query ContributionActivity($login: String!) {
   user(login: $login) {
     contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } } }
@@ -66,7 +67,7 @@ export async function GET() {
         "Content-Type": "application/json",
         "User-Agent": "tadiday-portfolio",
       },
-      body: JSON.stringify({ query, variables: { login: "tadiday" } }),
+      body: JSON.stringify({ query, variables: { login: githubUsername } }),
       next: { revalidate: 21600 },
     });
     if (!response.ok)
@@ -105,7 +106,7 @@ export async function GET() {
       .sort((a, b) => b.percentage - a.percentage)
       .slice(0, 4);
     const data: GitHubActivity = {
-      username: "tadiday",
+      username: githubUsername,
       totalContributions: calendar.totalContributions,
       totalRepositories: user.repositories.totalCount,
       mergedPullRequests: user.pullRequests.totalCount,

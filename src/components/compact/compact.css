@@ -194,9 +194,6 @@
   line-height: 1.8;
   font-weight: 500;
 }
-.compact-intro-description br {
-  display: none;
-}
 .compact-intro-bio {
   max-width: 650px;
   margin-top: 12px;
@@ -666,9 +663,6 @@
   .compact-wordmark {
     flex: 1;
   }
-  .compact-portfolio {
-    padding-top: 84px;
-  }
   .compact-hero-panel {
     padding: 23px;
   }
@@ -738,9 +732,6 @@
   }
   .compact-name-frame > .hero-name {
     font-size: clamp(32px, 10.2vw, 54px);
-  }
-  .compact-intro-description {
-    font-size: 13px;
   }
   .compact-intro-bio {
     font-size: 11px;

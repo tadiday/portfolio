@@ -26,7 +26,7 @@ const books = [
   { title: "Dracula", author: "Bram Stoker", status: "On my shelf", color: "cream" },
 ] as const;
 
-const controlClass = "grid h-10 w-10 place-items-center border border-[var(--border-strong)] text-[var(--text-primary)] transition-colors hover:bg-[var(--hover-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
+const controlClass = "grid h-10 w-10 place-items-center border border-[var(--border-strong)] text-[var(--text-primary)] transition-colors hover:bg-[var(--hover-surface)] focus-ring";
 
 function TravelGallery() {
   const [index, setIndex] = useState(0);
@@ -37,11 +37,11 @@ function TravelGallery() {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)]">
       <DashboardPanel className="flex flex-col p-5 sm:p-6">
         <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">{"// A little further afield"}</p>
-        <h4 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">I love traveling</h4>
+        <h3 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">I love traveling</h3>
         <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">A few places I&apos;ve explored and a couple still on my list.</p>
         <div className="mt-5 grid grid-cols-3 gap-2" aria-label="Choose a destination">
           {destinations.map((place, placeIndex) => (
-            <button key={place.name} type="button" onClick={() => setIndex(placeIndex)} aria-pressed={placeIndex === index} aria-label={`Show ${place.name}`} style={{ backgroundImage: `linear-gradient(rgba(20, 12, 8, .45), rgba(20, 12, 8, .65)), url("${place.image}")` }} className={`min-h-16 border-2 bg-cover bg-center px-2 py-2 font-mono text-xs font-bold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${placeIndex === index ? "border-[var(--accent)]" : "border-transparent hover:border-[var(--border-strong)]"}`}>
+            <button key={place.name} type="button" onClick={() => setIndex(placeIndex)} aria-pressed={placeIndex === index} aria-label={`Show ${place.name}`} style={{ backgroundImage: `linear-gradient(rgba(20, 12, 8, .45), rgba(20, 12, 8, .65)), url("${place.image}")` }} className={`min-h-16 border-2 bg-cover bg-center px-2 py-2 font-mono text-xs font-bold text-white transition-colors focus-ring ${placeIndex === index ? "border-[var(--accent)]" : "border-transparent hover:border-[var(--border-strong)]"}`}>
               {place.short}
             </button>
           ))}
@@ -63,7 +63,7 @@ function TravelGallery() {
         </div>
       </div>
       <DashboardPanel className="p-5 sm:p-6">
-        <h4 className="flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wide text-[var(--accent)]"><Compass className="h-5 w-5" aria-hidden="true" /> Travel wishlist</h4>
+        <h3 className="flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-wide text-[var(--accent)]"><Compass className="h-5 w-5" aria-hidden="true" /> Travel wishlist</h3>
         <div className="mt-5 grid gap-2">
           {destinations.slice(3).map((place, placeIndex) => (
             <button key={place.name} type="button" onClick={() => setIndex(placeIndex + 3)} aria-pressed={index === placeIndex + 3} className={`flex min-h-12 items-center gap-3 border-b border-[var(--border-muted)] px-2 text-left font-mono text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--hover-surface)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${index === placeIndex + 3 ? "bg-[var(--hover-surface)]" : ""}`}>
@@ -83,10 +83,10 @@ function GamesCarousel() {
   const move = (offset: number) => setIndex((current) => (current + offset + games.length) % games.length);
   return (
     <DashboardPanel className="flex h-full flex-col p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-4"><h4 className="font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">What I play</h4><Gamepad2 className="h-6 w-6 text-[var(--accent)]" aria-hidden="true" /></div>
+      <div className="flex items-center justify-between gap-4"><h3 className="font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">What I play</h3><Gamepad2 className="h-6 w-6 text-[var(--accent)]" aria-hidden="true" /></div>
       <div className="game-art relative mt-4 flex min-h-[200px] flex-1 flex-col justify-between overflow-hidden border border-[var(--border-strong)] p-5" aria-live="polite" aria-atomic="true">
         <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">{"// Player select"}</span>
-        <div><span className="font-mono text-xs text-white">{game.number} / 03</span><h5 className="mt-2 font-serif text-3xl font-bold text-white">{game.title}</h5><p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-white">{game.category}</p></div>
+        <div><span className="font-mono text-xs text-white">{game.number} / 03</span><h4 className="mt-2 font-serif text-3xl font-bold text-white">{game.title}</h4><p className="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-white">{game.category}</p></div>
       </div>
       <div className="mt-4 flex items-center justify-between"><span className="font-mono text-xs text-[var(--text-secondary)]">A few favorites · Original illustration</span><div className="flex gap-2"><button type="button" onClick={() => move(-1)} className={controlClass} aria-label="Previous game"><ArrowLeft className="h-4 w-4" /></button><button type="button" onClick={() => move(1)} className={controlClass} aria-label="Next game"><ArrowRight className="h-4 w-4" /></button></div></div>
     </DashboardPanel>
@@ -96,14 +96,14 @@ function GamesCarousel() {
 function Bookshelf() {
   return (
     <DashboardPanel className="h-full p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-4"><h4 className="font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">My bookshelf</h4><BookOpen className="h-6 w-6 text-[var(--accent)]" aria-hidden="true" /></div>
+      <div className="flex items-center justify-between gap-4"><h3 className="font-serif text-3xl font-bold tracking-tight text-[var(--text-primary)]">My bookshelf</h3><BookOpen className="h-6 w-6 text-[var(--accent)]" aria-hidden="true" /></div>
       <p className="mt-2 text-sm text-[var(--text-secondary)]">What I&apos;m reading and books I&apos;ve finished.</p>
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {books.map((book) => (
           <article key={book.title} className="min-w-0">
             <div className={`book-cover book-cover-${book.color} flex min-h-[160px] flex-col justify-between border border-[var(--border-strong)] p-3 shadow-md`}>
               <span className="font-mono text-[10px] font-semibold uppercase tracking-wider">{book.author}</span>
-              <h5 className="font-serif text-xl font-bold leading-tight">{book.title}</h5>
+              <h4 className="font-serif text-xl font-bold leading-tight">{book.title}</h4>
               <span aria-hidden="true" className="h-px w-8 bg-current opacity-60" />
             </div>
             <p className="mt-2 font-mono text-xs font-bold uppercase text-[var(--accent)]">{book.status}</p>
